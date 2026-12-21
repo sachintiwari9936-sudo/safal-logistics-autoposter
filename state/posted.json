@@ -36,6 +36,18 @@
       "fb2_posted_at": "2026-12-21T13:37:01.674Z",
       "ig_media_id": "17979353790193858",
       "ig_posted_at": "2026-12-21T13:37:11.119Z"
+    },
+    "AIR_002": {
+      "day": 1,
+      "slot": 4,
+      "category": "AIR",
+      "file": "AIR_002_DEL_to_AUH_Zayed_Intl_Airport.jpg",
+      "fb_post_id": "1252493034607735_122124345549407777",
+      "fb_posted_at": "2026-12-21T16:16:17.144Z",
+      "fb2_post_id": "1141648122373330_122144034189377092",
+      "fb2_posted_at": "2026-12-21T16:16:21.881Z",
+      "ig_media_id": "17902890834614602",
+      "ig_posted_at": "2026-12-21T16:16:33.878Z"
     }
   },
   "stories": {
@@ -49,7 +61,18 @@
       "fb_posted_at": "2026-12-21T09:20:35.464Z",
       "fb2_story_id": "1008804538578246",
       "fb2_posted_at": "2026-12-21T09:20:42.230Z"
+    },
+    "STORY_002": {
+      "day": 1,
+      "slot": 4,
+      "file": "02_India_Abu_Dhabi_UAE_Reel_Story.jpg",
+      "fb_story_id": "1209809721390956",
+      "fb_posted_at": "2026-12-21T16:16:41.502Z",
+      "fb2_story_id": "3863726267098662",
+      "fb2_posted_at": "2026-12-21T16:16:48.966Z",
+      "ig_story_id": "18039864284897164",
+      "ig_posted_at": "2026-12-21T16:16:55.871Z"
     }
   },
-  "last_run_utc": "2026-12-21T13:37:11.120Z"
+  "last_run_utc": "2026-12-21T16:16:55.871Z"
 }
