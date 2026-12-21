@@ -1,6 +1,23 @@
 {
   "version": 1,
-  "posts": {},
-  "stories": {},
-  "last_run_utc": null
+  "posts": {
+    "SEA_001": {
+      "day": 1,
+      "slot": 1,
+      "category": "SEA",
+      "file": "SEA_001_JNPT_Nhava_Sheva_to_Jebel_Ali_Port.jpg",
+      "ig_media_id": "18120683894029576",
+      "ig_posted_at": "2026-12-21T09:13:48.878Z"
+    }
+  },
+  "stories": {
+    "STORY_001": {
+      "day": 1,
+      "slot": 1,
+      "file": "01_India_Dubai_UAE_Reel_Story.jpg",
+      "ig_story_id": "18005812449020983",
+      "ig_posted_at": "2026-12-21T09:13:56.606Z"
+    }
+  },
+  "last_run_utc": "2026-12-21T09:13:56.606Z"
 }
