@@ -51,14 +51,18 @@ jobs:
       - name: Run Meta Graph API Publisher
         env:
           META_ACCESS_TOKEN: ${{ secrets.META_ACCESS_TOKEN }}
+          META_ACCESS_TOKEN_2: ${{ secrets.META_ACCESS_TOKEN_2 }}
           FB_PAGE_ID: ${{ secrets.FB_PAGE_ID }}
+          FB_PAGE_ID_2: ${{ secrets.FB_PAGE_ID_2 }}
           IG_USER_ID: ${{ secrets.IG_USER_ID }}
           MEDIA_BASE_URL: ${{ vars.MEDIA_BASE_URL }}
           START_DATE: ${{ vars.START_DATE }}
           GRAPH_API_VERSION: ${{ vars.GRAPH_API_VERSION || 'v26.0' }}
           PUBLISH_FB_FEED: ${{ vars.PUBLISH_FB_FEED || 'true' }}
+          PUBLISH_FB2_FEED: ${{ vars.PUBLISH_FB2_FEED || 'true' }}
           PUBLISH_IG_FEED: ${{ vars.PUBLISH_IG_FEED || 'true' }}
           PUBLISH_FB_STORY: ${{ vars.PUBLISH_FB_STORY || 'true' }}
+          PUBLISH_FB2_STORY: ${{ vars.PUBLISH_FB2_STORY || 'true' }}
           PUBLISH_IG_STORY: ${{ vars.PUBLISH_IG_STORY || 'true' }}
           DRY_RUN: ${{ github.event_name == 'workflow_dispatch' && inputs.dry_run || 'false' }}
           DAY_OVERRIDE: ${{ inputs.day_override }}

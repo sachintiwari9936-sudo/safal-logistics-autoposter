@@ -15,12 +15,16 @@ const GRAPH_BASE = `https://graph.facebook.com/${API_VERSION}`;
 
 const DRY_RUN = parseBool(process.env.DRY_RUN, false);
 const PUBLISH_FB_FEED = parseBool(process.env.PUBLISH_FB_FEED, true);
+const PUBLISH_FB2_FEED = parseBool(process.env.PUBLISH_FB2_FEED, true);
 const PUBLISH_IG_FEED = parseBool(process.env.PUBLISH_IG_FEED, true);
 const PUBLISH_FB_STORY = parseBool(process.env.PUBLISH_FB_STORY, true);
+const PUBLISH_FB2_STORY = parseBool(process.env.PUBLISH_FB2_STORY, true);
 const PUBLISH_IG_STORY = parseBool(process.env.PUBLISH_IG_STORY, true);
 
 const ACCESS_TOKEN = (process.env.META_ACCESS_TOKEN || "").trim();
+const ACCESS_TOKEN_2 = (process.env.META_ACCESS_TOKEN_2 || "").trim();
 const FB_PAGE_ID = (process.env.FB_PAGE_ID || "").trim();
+const FB_PAGE_ID_2 = (process.env.FB_PAGE_ID_2 || "").trim();
 const IG_USER_ID = (process.env.IG_USER_ID || "").trim();
 const MEDIA_BASE_URL = (process.env.MEDIA_BASE_URL || "").trim().replace(/\/+$/, "");
 const START_DATE = (process.env.START_DATE || "").trim();
@@ -114,18 +118,22 @@ function ensureLocalMediaExists(relativePath) {
   return fullPath;
 }
 
+const HAS_FB2 = Boolean(FB_PAGE_ID_2 && ACCESS_TOKEN_2);
+
 function isPostFullyDone(post, state) {
   const rec = state.posts[post.id] || {};
   const fbOk = !PUBLISH_FB_FEED || Boolean(rec.fb_post_id);
+  const fb2Ok = !HAS_FB2 || !PUBLISH_FB2_FEED || Boolean(rec.fb2_post_id);
   const igOk = !PUBLISH_IG_FEED || Boolean(rec.ig_media_id);
-  return fbOk && igOk;
+  return fbOk && fb2Ok && igOk;
 }
 
 function isStoryFullyDone(story, state) {
   const rec = state.stories[story.id] || {};
   const fbOk = !PUBLISH_FB_STORY || Boolean(rec.fb_story_id);
+  const fb2Ok = !HAS_FB2 || !PUBLISH_FB2_STORY || Boolean(rec.fb2_story_id);
   const igOk = !PUBLISH_IG_STORY || Boolean(rec.ig_story_id);
-  return fbOk && igOk;
+  return fbOk && fb2Ok && igOk;
 }
 
 function selectTarget(posts, stories, state, istNow) {
@@ -197,7 +205,7 @@ function selectTarget(posts, stories, state, istNow) {
   };
 }
 
-async function graphRequest(endpoint, { method = "GET", params = {} } = {}) {
+async function graphRequest(endpoint, { method = "GET", params = {}, token = ACCESS_TOKEN } = {}) {
   const url = new URL(`${GRAPH_BASE}/${endpoint.replace(/^\/+/, "")}`);
   const payload = new URLSearchParams();
   for (const [k, v] of Object.entries(params)) {
@@ -205,7 +213,7 @@ async function graphRequest(endpoint, { method = "GET", params = {} } = {}) {
       payload.set(k, String(v));
     }
   }
-  payload.set("access_token", ACCESS_TOKEN);
+  payload.set("access_token", token);
 
   let response;
   if (method === "GET") {
@@ -261,10 +269,11 @@ async function waitForIgContainer(creationId, maxAttempts = 15, delayMs = 3000) 
   throw new Error(`IG container ${creationId} timed out waiting for FINISHED status.`);
 }
 
-async function publishFbFeed(post, imageUrl) {
-  console.log(`[FB FEED] Publishing ${post.id}: ${post.title}`);
-  const res = await graphRequest(`${FB_PAGE_ID}/photos`, {
+async function publishFbFeed(post, imageUrl, pageId = FB_PAGE_ID, token = ACCESS_TOKEN, label = "FB FEED") {
+  console.log(`[${label}] Publishing ${post.id}: ${post.title}`);
+  const res = await graphRequest(`${pageId}/photos`, {
     method: "POST",
+    token,
     params: {
       url: imageUrl,
       caption: post.caption,
@@ -272,7 +281,7 @@ async function publishFbFeed(post, imageUrl) {
     },
   });
   const id = res.post_id || res.id;
-  console.log(`[FB FEED] Success -> ${id}`);
+  console.log(`[${label}] Success -> ${id}`);
   return id;
 }
 
@@ -294,10 +303,11 @@ async function publishIgFeed(post, imageUrl) {
   return published.id;
 }
 
-async function publishFbStory(story, imageUrl) {
-  console.log(`[FB STORY] Uploading unpublished photo for ${story.id}`);
-  const upload = await graphRequest(`${FB_PAGE_ID}/photos`, {
+async function publishFbStory(story, imageUrl, pageId = FB_PAGE_ID, token = ACCESS_TOKEN, label = "FB STORY") {
+  console.log(`[${label}] Uploading unpublished photo for ${story.id}`);
+  const upload = await graphRequest(`${pageId}/photos`, {
     method: "POST",
+    token,
     params: {
       url: imageUrl,
       published: "false",
@@ -309,18 +319,19 @@ async function publishFbStory(story, imageUrl) {
   let lastErr;
   for (let attempt = 1; attempt <= 2; attempt++) {
     try {
-      const res = await graphRequest(`${FB_PAGE_ID}/photo_stories`, {
+      const res = await graphRequest(`${pageId}/photo_stories`, {
         method: "POST",
+        token,
         params: { photo_id: photoId },
       });
       const storyId = res.post_id || res.id || photoId;
-      console.log(`[FB STORY] Success -> ${storyId}`);
+      console.log(`[${label}] Success -> ${storyId}`);
       return storyId;
     } catch (err) {
       lastErr = err;
       const transient = err.metaError?.is_transient || err.metaError?.code === 2;
       if (attempt < 2 && transient) {
-        console.warn(`[FB STORY] Transient error, retrying in 4s: ${err.message}`);
+        console.warn(`[${label}] Transient error, retrying in 4s: ${err.message}`);
         await sleep(4000);
         continue;
       }
@@ -381,7 +392,7 @@ async function main() {
   console.log(`Mode        : ${DRY_RUN ? "DRY RUN (no live posting)" : "LIVE PUBLISH"}`);
   console.log(`Start Date  : ${START_DATE || "(Queue mode — next unposted)"}`);
   console.log(
-    `Targets     : FB_FEED=${PUBLISH_FB_FEED} IG_FEED=${PUBLISH_IG_FEED} FB_STORY=${PUBLISH_FB_STORY} IG_STORY=${PUBLISH_IG_STORY}`
+    `Targets     : FB_FEED=${PUBLISH_FB_FEED} FB2_FEED=${HAS_FB2 && PUBLISH_FB2_FEED} IG_FEED=${PUBLISH_IG_FEED} FB_STORY=${PUBLISH_FB_STORY} FB2_STORY=${HAS_FB2 && PUBLISH_FB2_STORY} IG_STORY=${PUBLISH_IG_STORY}`
   );
   console.log("====================================================");
 
@@ -443,13 +454,29 @@ async function main() {
         console.log(`[FB FEED] Already posted (${rec.fb_post_id}). Skipping.`);
       } else {
         try {
-          rec.fb_post_id = await publishFbFeed(target.post, postUrl);
+          rec.fb_post_id = await publishFbFeed(target.post, postUrl, FB_PAGE_ID, ACCESS_TOKEN, "FB FEED");
           rec.fb_posted_at = new Date().toISOString();
           stateChanged = true;
           saveState(state);
         } catch (err) {
           console.error(`[FB FEED] FAILED: ${err.message}`);
           criticalErrors.push(`FB Feed (${target.post.id}): ${err.message}`);
+        }
+      }
+    }
+
+    if (HAS_FB2 && PUBLISH_FB2_FEED) {
+      if (rec.fb2_post_id) {
+        console.log(`[FB2 FEED] Already posted (${rec.fb2_post_id}). Skipping.`);
+      } else {
+        try {
+          rec.fb2_post_id = await publishFbFeed(target.post, postUrl, FB_PAGE_ID_2, ACCESS_TOKEN_2, "FB2 FEED");
+          rec.fb2_posted_at = new Date().toISOString();
+          stateChanged = true;
+          saveState(state);
+        } catch (err) {
+          console.error(`[FB2 FEED] FAILED: ${err.message}`);
+          criticalErrors.push(`FB2 Feed (${target.post.id}): ${err.message}`);
         }
       }
     }
@@ -486,13 +513,29 @@ async function main() {
         console.log(`[FB STORY] Already posted (${srec.fb_story_id}). Skipping.`);
       } else {
         try {
-          srec.fb_story_id = await publishFbStory(target.story, storyUrl);
+          srec.fb_story_id = await publishFbStory(target.story, storyUrl, FB_PAGE_ID, ACCESS_TOKEN, "FB STORY");
           srec.fb_posted_at = new Date().toISOString();
           stateChanged = true;
           saveState(state);
         } catch (err) {
           console.warn(`[FB STORY] FAILED: ${err.message}`);
           storyWarnings.push(`FB Story (${target.story.id}): ${err.message}`);
+        }
+      }
+    }
+
+    if (HAS_FB2 && PUBLISH_FB2_STORY) {
+      if (srec.fb2_story_id) {
+        console.log(`[FB2 STORY] Already posted (${srec.fb2_story_id}). Skipping.`);
+      } else {
+        try {
+          srec.fb2_story_id = await publishFbStory(target.story, storyUrl, FB_PAGE_ID_2, ACCESS_TOKEN_2, "FB2 STORY");
+          srec.fb2_posted_at = new Date().toISOString();
+          stateChanged = true;
+          saveState(state);
+        } catch (err) {
+          console.warn(`[FB2 STORY] FAILED: ${err.message}`);
+          storyWarnings.push(`FB2 Story (${target.story.id}): ${err.message}`);
         }
       }
     }
