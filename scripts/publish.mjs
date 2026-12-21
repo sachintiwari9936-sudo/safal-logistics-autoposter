@@ -269,6 +269,43 @@ async function waitForIgContainer(creationId, maxAttempts = 15, delayMs = 3000) 
   throw new Error(`IG container ${creationId} timed out waiting for FINISHED status.`);
 }
 
+async function resolvePageToken(pageId, rawToken, label) {
+  if (!pageId || !rawToken) return rawToken;
+  try {
+    const me = await graphRequest("me", {
+      method: "GET",
+      token: rawToken,
+      params: { fields: "id,name" },
+    });
+    if (String(me.id) === String(pageId)) {
+      console.log(`[${label}] Token verified as Page token for "${me.name}".`);
+      return rawToken;
+    }
+
+    console.warn(
+      `[${label}] WARNING: Stored secret is a USER token ("${me.name}"), not a permanent Page token! Resolving Page token via /me/accounts in memory...`
+    );
+    const accounts = await graphRequest("me/accounts", {
+      method: "GET",
+      token: rawToken,
+      params: { fields: "id,name,access_token", limit: "100" },
+    });
+    const match = (accounts.data || []).find((p) => String(p.id) === String(pageId));
+    if (match && match.access_token) {
+      console.log(`[${label}] Resolved Page token for "${match.name}" successfully.`);
+      return match.access_token;
+    }
+
+    console.warn(
+      `[${label}] Could not find Page matching FB_PAGE_ID in /me/accounts (${(accounts.data || []).length} pages returned). Using raw token.`
+    );
+    return rawToken;
+  } catch (err) {
+    console.warn(`[${label}] Token type check warning: ${err.message}. Proceeding with raw token.`);
+    return rawToken;
+  }
+}
+
 async function publishFbFeed(post, imageUrl, pageId = FB_PAGE_ID, token = ACCESS_TOKEN, label = "FB FEED") {
   console.log(`[${label}] Publishing ${post.id}: ${post.title}`);
   const res = await graphRequest(`${pageId}/photos`, {
@@ -434,6 +471,16 @@ async function main() {
 
   validateLiveEnv();
 
+  // Ensure Facebook calls always use Page Access Tokens (auto-resolve if a User Token was pasted)
+  const fbToken1 =
+    PUBLISH_FB_FEED || PUBLISH_FB_STORY
+      ? await resolvePageToken(FB_PAGE_ID, ACCESS_TOKEN, "FB1")
+      : ACCESS_TOKEN;
+  const fbToken2 =
+    HAS_FB2 && (PUBLISH_FB2_FEED || PUBLISH_FB2_STORY)
+      ? await resolvePageToken(FB_PAGE_ID_2, ACCESS_TOKEN_2, "FB2")
+      : ACCESS_TOKEN_2;
+
   let criticalErrors = [];
   let storyWarnings = [];
   let stateChanged = false;
@@ -454,7 +501,7 @@ async function main() {
         console.log(`[FB FEED] Already posted (${rec.fb_post_id}). Skipping.`);
       } else {
         try {
-          rec.fb_post_id = await publishFbFeed(target.post, postUrl, FB_PAGE_ID, ACCESS_TOKEN, "FB FEED");
+          rec.fb_post_id = await publishFbFeed(target.post, postUrl, FB_PAGE_ID, fbToken1, "FB FEED");
           rec.fb_posted_at = new Date().toISOString();
           stateChanged = true;
           saveState(state);
@@ -470,7 +517,7 @@ async function main() {
         console.log(`[FB2 FEED] Already posted (${rec.fb2_post_id}). Skipping.`);
       } else {
         try {
-          rec.fb2_post_id = await publishFbFeed(target.post, postUrl, FB_PAGE_ID_2, ACCESS_TOKEN_2, "FB2 FEED");
+          rec.fb2_post_id = await publishFbFeed(target.post, postUrl, FB_PAGE_ID_2, fbToken2, "FB2 FEED");
           rec.fb2_posted_at = new Date().toISOString();
           stateChanged = true;
           saveState(state);
@@ -513,7 +560,7 @@ async function main() {
         console.log(`[FB STORY] Already posted (${srec.fb_story_id}). Skipping.`);
       } else {
         try {
-          srec.fb_story_id = await publishFbStory(target.story, storyUrl, FB_PAGE_ID, ACCESS_TOKEN, "FB STORY");
+          srec.fb_story_id = await publishFbStory(target.story, storyUrl, FB_PAGE_ID, fbToken1, "FB STORY");
           srec.fb_posted_at = new Date().toISOString();
           stateChanged = true;
           saveState(state);
@@ -529,7 +576,7 @@ async function main() {
         console.log(`[FB2 STORY] Already posted (${srec.fb2_story_id}). Skipping.`);
       } else {
         try {
-          srec.fb2_story_id = await publishFbStory(target.story, storyUrl, FB_PAGE_ID_2, ACCESS_TOKEN_2, "FB2 STORY");
+          srec.fb2_story_id = await publishFbStory(target.story, storyUrl, FB_PAGE_ID_2, fbToken2, "FB2 STORY");
           srec.fb2_posted_at = new Date().toISOString();
           stateChanged = true;
           saveState(state);
