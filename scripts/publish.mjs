@@ -1,0 +1,543 @@
+import fs from "node:fs";
+import path from "node:path";
+import { fileURLToPath } from "node:url";
+
+const __filename = fileURLToPath(import.meta.url);
+const __dirname = path.dirname(__filename);
+const ROOT = path.resolve(__dirname, "..");
+
+const POSTS_PATH = path.join(ROOT, "schedule", "posts.json");
+const STORIES_PATH = path.join(ROOT, "schedule", "stories.json");
+const STATE_PATH = path.join(ROOT, "state", "posted.json");
+
+const API_VERSION = (process.env.GRAPH_API_VERSION || "v26.0").trim();
+const GRAPH_BASE = `https://graph.facebook.com/${API_VERSION}`;
+
+const DRY_RUN = parseBool(process.env.DRY_RUN, false);
+const PUBLISH_FB_FEED = parseBool(process.env.PUBLISH_FB_FEED, true);
+const PUBLISH_IG_FEED = parseBool(process.env.PUBLISH_IG_FEED, true);
+const PUBLISH_FB_STORY = parseBool(process.env.PUBLISH_FB_STORY, true);
+const PUBLISH_IG_STORY = parseBool(process.env.PUBLISH_IG_STORY, true);
+
+const ACCESS_TOKEN = (process.env.META_ACCESS_TOKEN || "").trim();
+const FB_PAGE_ID = (process.env.FB_PAGE_ID || "").trim();
+const IG_USER_ID = (process.env.IG_USER_ID || "").trim();
+const MEDIA_BASE_URL = (process.env.MEDIA_BASE_URL || "").trim().replace(/\/+$/, "");
+const START_DATE = (process.env.START_DATE || "").trim();
+
+const DAY_OVERRIDE = parseOptionalInt(process.env.DAY_OVERRIDE);
+const SLOT_OVERRIDE = parseOptionalInt(process.env.SLOT_OVERRIDE);
+
+function parseBool(value, fallback) {
+  if (value === undefined || value === null || String(value).trim() === "") {
+    return fallback;
+  }
+  const normalized = String(value).trim().toLowerCase();
+  return ["1", "true", "yes", "y", "on"].includes(normalized);
+}
+
+function parseOptionalInt(value) {
+  if (value === undefined || value === null || String(value).trim() === "") {
+    return null;
+  }
+  const n = Number.parseInt(String(value).trim(), 10);
+  return Number.isFinite(n) && n > 0 ? n : null;
+}
+
+function sleep(ms) {
+  return new Promise((resolve) => setTimeout(resolve, ms));
+}
+
+function readJson(filePath) {
+  return JSON.parse(fs.readFileSync(filePath, "utf8"));
+}
+
+function saveState(state) {
+  state.last_run_utc = new Date().toISOString();
+  fs.mkdirSync(path.dirname(STATE_PATH), { recursive: true });
+  fs.writeFileSync(STATE_PATH, JSON.stringify(state, null, 2) + "\n", "utf8");
+}
+
+function getNowIST() {
+  const formatter = new Intl.DateTimeFormat("en-CA", {
+    timeZone: "Asia/Kolkata",
+    year: "numeric",
+    month: "2-digit",
+    day: "2-digit",
+    hour: "2-digit",
+    minute: "2-digit",
+    hour12: false,
+  });
+  const parts = Object.fromEntries(
+    formatter.formatToParts(new Date()).map((p) => [p.type, p.value])
+  );
+  const hour = Number.parseInt(parts.hour === "24" ? "0" : parts.hour, 10);
+  const minute = Number.parseInt(parts.minute, 10);
+  return {
+    dateStr: `${parts.year}-${parts.month}-${parts.day}`,
+    hour,
+    minute,
+    timeStr: `${String(hour).padStart(2, "0")}:${String(minute).padStart(2, "0")}`,
+  };
+}
+
+function diffDaysISO(dateA, dateB) {
+  const a = Date.parse(`${dateA}T00:00:00Z`);
+  const b = Date.parse(`${dateB}T00:00:00Z`);
+  return Math.round((a - b) / 86400000);
+}
+
+function inferSlotFromISTHour(hour) {
+  // Scheduled slots (IST): 09:00 (1), 12:00 (2), 15:00 (3), 18:00 (4), 21:00 (5)
+  if (hour < 11) return 1;
+  if (hour < 14) return 2;
+  if (hour < 17) return 3;
+  if (hour < 20) return 4;
+  return 5;
+}
+
+function buildPublicMediaUrl(relativePath) {
+  const base = MEDIA_BASE_URL || "https://YOUR_USERNAME.github.io/YOUR_REPO";
+  const encodedPath = relativePath
+    .replace(/\\/g, "/")
+    .split("/")
+    .map((seg) => encodeURIComponent(seg))
+    .join("/");
+  return `${base}/${encodedPath}`;
+}
+
+function ensureLocalMediaExists(relativePath) {
+  const fullPath = path.join(ROOT, relativePath);
+  if (!fs.existsSync(fullPath)) {
+    throw new Error(`Local media file missing: ${fullPath}`);
+  }
+  return fullPath;
+}
+
+function isPostFullyDone(post, state) {
+  const rec = state.posts[post.id] || {};
+  const fbOk = !PUBLISH_FB_FEED || Boolean(rec.fb_post_id);
+  const igOk = !PUBLISH_IG_FEED || Boolean(rec.ig_media_id);
+  return fbOk && igOk;
+}
+
+function isStoryFullyDone(story, state) {
+  const rec = state.stories[story.id] || {};
+  const fbOk = !PUBLISH_FB_STORY || Boolean(rec.fb_story_id);
+  const igOk = !PUBLISH_IG_STORY || Boolean(rec.ig_story_id);
+  return fbOk && igOk;
+}
+
+function selectTarget(posts, stories, state, istNow) {
+  // Explicit manual day/slot override
+  if (DAY_OVERRIDE !== null) {
+    const slot = SLOT_OVERRIDE || inferSlotFromISTHour(istNow.hour);
+    const post = posts.find((p) => p.day === DAY_OVERRIDE && p.slot === slot) || null;
+    const story = stories.find((s) => s.day === DAY_OVERRIDE && s.slot === slot) || null;
+    return {
+      mode: "override",
+      day: DAY_OVERRIDE,
+      slot,
+      post,
+      story,
+    };
+  }
+
+  // Calendar-anchored mode when START_DATE (YYYY-MM-DD in IST) is configured
+  if (START_DATE) {
+    if (!/^\d{4}-\d{2}-\d{2}$/.test(START_DATE)) {
+      throw new Error(`Invalid START_DATE format "${START_DATE}". Expected YYYY-MM-DD.`);
+    }
+    const day = diffDaysISO(istNow.dateStr, START_DATE) + 1;
+    const slot = SLOT_OVERRIDE || inferSlotFromISTHour(istNow.hour);
+
+    if (day < 1) {
+      return {
+        mode: "before_start",
+        day,
+        slot,
+        post: null,
+        story: null,
+      };
+    }
+
+    const post = posts.find((p) => p.day === day && p.slot === slot) || null;
+    const story = stories.find((s) => s.day === day && s.slot === slot) || null;
+    return {
+      mode: "calendar",
+      day,
+      slot,
+      post,
+      story,
+    };
+  }
+
+  // Queue mode (default if START_DATE is blank): pick next unposted item in order
+  const nextPost = posts.find((p) => !isPostFullyDone(p, state)) || null;
+  if (nextPost) {
+    const matchingStory =
+      stories.find((s) => s.day === nextPost.day && s.slot === nextPost.slot) || null;
+    return {
+      mode: "queue",
+      day: nextPost.day,
+      slot: nextPost.slot,
+      post: nextPost,
+      story: matchingStory,
+    };
+  }
+
+  // Check if any story remains unposted after all feed posts finish
+  const nextStory = stories.find((s) => !isStoryFullyDone(s, state)) || null;
+  return {
+    mode: "queue",
+    day: nextStory ? nextStory.day : null,
+    slot: nextStory ? nextStory.slot : null,
+    post: null,
+    story: nextStory,
+  };
+}
+
+async function graphRequest(endpoint, { method = "GET", params = {} } = {}) {
+  const url = new URL(`${GRAPH_BASE}/${endpoint.replace(/^\/+/, "")}`);
+  const payload = new URLSearchParams();
+  for (const [k, v] of Object.entries(params)) {
+    if (v !== undefined && v !== null) {
+      payload.set(k, String(v));
+    }
+  }
+  payload.set("access_token", ACCESS_TOKEN);
+
+  let response;
+  if (method === "GET") {
+    for (const [k, v] of payload.entries()) {
+      url.searchParams.set(k, v);
+    }
+    response = await fetch(url, { method: "GET" });
+  } else {
+    response = await fetch(url, {
+      method,
+      headers: { "Content-Type": "application/x-www-form-urlencoded" },
+      body: payload.toString(),
+    });
+  }
+
+  const text = await response.text();
+  let json;
+  try {
+    json = text ? JSON.parse(text) : {};
+  } catch {
+    throw new Error(`Meta API returned non-JSON (${response.status}): ${text.slice(0, 300)}`);
+  }
+
+  if (!response.ok || json.error) {
+    const err = json.error || {};
+    const detail = `${err.message || response.statusText} (code=${err.code ?? "?"}, subcode=${err.error_subcode ?? "?"}, transient=${err.is_transient ?? false})`;
+    const error = new Error(`Meta Graph API error on ${endpoint}: ${detail}`);
+    error.metaError = err;
+    throw error;
+  }
+
+  return json;
+}
+
+async function waitForIgContainer(creationId, maxAttempts = 15, delayMs = 3000) {
+  for (let attempt = 1; attempt <= maxAttempts; attempt++) {
+    const status = await graphRequest(creationId, {
+      method: "GET",
+      params: { fields: "status_code,status" },
+    });
+    const code = status.status_code || "FINISHED";
+    console.log(`  IG container ${creationId} status (${attempt}/${maxAttempts}): ${code}`);
+    if (code === "FINISHED" || code === "PUBLISHED") {
+      return status;
+    }
+    if (code === "ERROR" || code === "EXPIRED") {
+      throw new Error(
+        `IG container ${creationId} failed with ${code}: ${JSON.stringify(status)}`
+      );
+    }
+    await sleep(delayMs);
+  }
+  throw new Error(`IG container ${creationId} timed out waiting for FINISHED status.`);
+}
+
+async function publishFbFeed(post, imageUrl) {
+  console.log(`[FB FEED] Publishing ${post.id}: ${post.title}`);
+  const res = await graphRequest(`${FB_PAGE_ID}/photos`, {
+    method: "POST",
+    params: {
+      url: imageUrl,
+      caption: post.caption,
+      published: "true",
+    },
+  });
+  const id = res.post_id || res.id;
+  console.log(`[FB FEED] Success -> ${id}`);
+  return id;
+}
+
+async function publishIgFeed(post, imageUrl) {
+  console.log(`[IG FEED] Creating container for ${post.id}: ${post.title}`);
+  const container = await graphRequest(`${IG_USER_ID}/media`, {
+    method: "POST",
+    params: {
+      image_url: imageUrl,
+      caption: post.caption,
+    },
+  });
+  await waitForIgContainer(container.id);
+  const published = await graphRequest(`${IG_USER_ID}/media_publish`, {
+    method: "POST",
+    params: { creation_id: container.id },
+  });
+  console.log(`[IG FEED] Success -> ${published.id}`);
+  return published.id;
+}
+
+async function publishFbStory(story, imageUrl) {
+  console.log(`[FB STORY] Uploading unpublished photo for ${story.id}`);
+  const upload = await graphRequest(`${FB_PAGE_ID}/photos`, {
+    method: "POST",
+    params: {
+      url: imageUrl,
+      published: "false",
+    },
+  });
+  const photoId = upload.id;
+  await sleep(2500);
+
+  let lastErr;
+  for (let attempt = 1; attempt <= 2; attempt++) {
+    try {
+      const res = await graphRequest(`${FB_PAGE_ID}/photo_stories`, {
+        method: "POST",
+        params: { photo_id: photoId },
+      });
+      const storyId = res.post_id || res.id || photoId;
+      console.log(`[FB STORY] Success -> ${storyId}`);
+      return storyId;
+    } catch (err) {
+      lastErr = err;
+      const transient = err.metaError?.is_transient || err.metaError?.code === 2;
+      if (attempt < 2 && transient) {
+        console.warn(`[FB STORY] Transient error, retrying in 4s: ${err.message}`);
+        await sleep(4000);
+        continue;
+      }
+      throw err;
+    }
+  }
+  throw lastErr;
+}
+
+async function publishIgStory(story, imageUrl) {
+  console.log(`[IG STORY] Creating story container for ${story.id}`);
+  const container = await graphRequest(`${IG_USER_ID}/media`, {
+    method: "POST",
+    params: {
+      image_url: imageUrl,
+      media_type: "STORIES",
+    },
+  });
+  await waitForIgContainer(container.id);
+  const published = await graphRequest(`${IG_USER_ID}/media_publish`, {
+    method: "POST",
+    params: { creation_id: container.id },
+  });
+  console.log(`[IG STORY] Success -> ${published.id}`);
+  return published.id;
+}
+
+function validateLiveEnv() {
+  const missing = [];
+  if (!ACCESS_TOKEN) missing.push("META_ACCESS_TOKEN");
+  if (!MEDIA_BASE_URL) missing.push("MEDIA_BASE_URL");
+  if ((PUBLISH_FB_FEED || PUBLISH_FB_STORY) && !FB_PAGE_ID) missing.push("FB_PAGE_ID");
+  if ((PUBLISH_IG_FEED || PUBLISH_IG_STORY) && !IG_USER_ID) missing.push("IG_USER_ID");
+  if (missing.length > 0) {
+    throw new Error(
+      `Missing required environment variables/secrets: ${missing.join(", ")}`
+    );
+  }
+  if (!MEDIA_BASE_URL.startsWith("https://")) {
+    throw new Error(
+      `MEDIA_BASE_URL must start with https:// (got "${MEDIA_BASE_URL}")`
+    );
+  }
+}
+
+async function main() {
+  const istNow = getNowIST();
+  const postsData = readJson(POSTS_PATH);
+  const storiesData = readJson(STORIES_PATH);
+  const state = fs.existsSync(STATE_PATH)
+    ? readJson(STATE_PATH)
+    : { version: 1, posts: {}, stories: {}, last_run_utc: null };
+
+  console.log("====================================================");
+  console.log("SAFAL LOGISTICS — META CLOUD AUTO-POSTER");
+  console.log(`IST Time    : ${istNow.dateStr} ${istNow.timeStr} IST`);
+  console.log(`API Version : ${API_VERSION}`);
+  console.log(`Mode        : ${DRY_RUN ? "DRY RUN (no live posting)" : "LIVE PUBLISH"}`);
+  console.log(`Start Date  : ${START_DATE || "(Queue mode — next unposted)"}`);
+  console.log(
+    `Targets     : FB_FEED=${PUBLISH_FB_FEED} IG_FEED=${PUBLISH_IG_FEED} FB_STORY=${PUBLISH_FB_STORY} IG_STORY=${PUBLISH_IG_STORY}`
+  );
+  console.log("====================================================");
+
+  const target = selectTarget(postsData.posts, storiesData.stories, state, istNow);
+  console.log(
+    `Selected    : mode=${target.mode}, day=${target.day ?? "-"}, slot=${target.slot ?? "-"}`
+  );
+
+  if (target.mode === "before_start") {
+    console.log(`Today (${istNow.dateStr}) is before START_DATE (${START_DATE}). Exiting cleanly.`);
+    return;
+  }
+
+  if (!target.post && !target.story) {
+    console.log("No scheduled post or story found for this slot (or all 40 days are complete!). Exiting cleanly.");
+    return;
+  }
+
+  if (target.post) {
+    ensureLocalMediaExists(target.post.media_path);
+    const postUrl = buildPublicMediaUrl(target.post.media_path);
+    console.log(`\nFEED POST   : [${target.post.id}] Day ${target.post.day} Slot ${target.post.slot} (${target.post.time_ist} IST) | ${target.post.category}`);
+    console.log(`Title       : ${target.post.title}`);
+    console.log(`Image URL   : ${postUrl}`);
+    console.log(`Caption     :\n${target.post.caption}\n`);
+  }
+
+  if (target.story) {
+    ensureLocalMediaExists(target.story.media_path);
+    const storyUrl = buildPublicMediaUrl(target.story.media_path);
+    console.log(`STORY       : [${target.story.id}] Day ${target.story.day} Slot ${target.story.slot} (${target.story.time_ist} IST)`);
+    console.log(`Story URL   : ${storyUrl}\n`);
+  }
+
+  if (DRY_RUN) {
+    console.log("DRY RUN complete. All local files exist and schedule parsed successfully.");
+    return;
+  }
+
+  validateLiveEnv();
+
+  let criticalErrors = [];
+  let storyWarnings = [];
+  let stateChanged = false;
+
+  // --- FEED POST ---
+  if (target.post) {
+    const postUrl = buildPublicMediaUrl(target.post.media_path);
+    state.posts[target.post.id] = state.posts[target.post.id] || {
+      day: target.post.day,
+      slot: target.post.slot,
+      category: target.post.category,
+      file: target.post.file,
+    };
+    const rec = state.posts[target.post.id];
+
+    if (PUBLISH_FB_FEED) {
+      if (rec.fb_post_id) {
+        console.log(`[FB FEED] Already posted (${rec.fb_post_id}). Skipping.`);
+      } else {
+        try {
+          rec.fb_post_id = await publishFbFeed(target.post, postUrl);
+          rec.fb_posted_at = new Date().toISOString();
+          stateChanged = true;
+          saveState(state);
+        } catch (err) {
+          console.error(`[FB FEED] FAILED: ${err.message}`);
+          criticalErrors.push(`FB Feed (${target.post.id}): ${err.message}`);
+        }
+      }
+    }
+
+    if (PUBLISH_IG_FEED) {
+      if (rec.ig_media_id) {
+        console.log(`[IG FEED] Already posted (${rec.ig_media_id}). Skipping.`);
+      } else {
+        try {
+          rec.ig_media_id = await publishIgFeed(target.post, postUrl);
+          rec.ig_posted_at = new Date().toISOString();
+          stateChanged = true;
+          saveState(state);
+        } catch (err) {
+          console.error(`[IG FEED] FAILED: ${err.message}`);
+          criticalErrors.push(`IG Feed (${target.post.id}): ${err.message}`);
+        }
+      }
+    }
+  }
+
+  // --- STORIES (isolated so a story permission hiccup never breaks feed tracking) ---
+  if (target.story) {
+    const storyUrl = buildPublicMediaUrl(target.story.media_path);
+    state.stories[target.story.id] = state.stories[target.story.id] || {
+      day: target.story.day,
+      slot: target.story.slot,
+      file: target.story.file,
+    };
+    const srec = state.stories[target.story.id];
+
+    if (PUBLISH_FB_STORY) {
+      if (srec.fb_story_id) {
+        console.log(`[FB STORY] Already posted (${srec.fb_story_id}). Skipping.`);
+      } else {
+        try {
+          srec.fb_story_id = await publishFbStory(target.story, storyUrl);
+          srec.fb_posted_at = new Date().toISOString();
+          stateChanged = true;
+          saveState(state);
+        } catch (err) {
+          console.warn(`[FB STORY] FAILED: ${err.message}`);
+          storyWarnings.push(`FB Story (${target.story.id}): ${err.message}`);
+        }
+      }
+    }
+
+    if (PUBLISH_IG_STORY) {
+      if (srec.ig_story_id) {
+        console.log(`[IG STORY] Already posted (${srec.ig_story_id}). Skipping.`);
+      } else {
+        try {
+          srec.ig_story_id = await publishIgStory(target.story, storyUrl);
+          srec.ig_posted_at = new Date().toISOString();
+          stateChanged = true;
+          saveState(state);
+        } catch (err) {
+          console.warn(`[IG STORY] FAILED: ${err.message}`);
+          storyWarnings.push(`IG Story (${target.story.id}): ${err.message}`);
+        }
+      }
+    }
+  }
+
+  if (stateChanged) {
+    saveState(state);
+  }
+
+  console.log("\n--- SUMMARY ---");
+  const totalPostsDone = Object.values(state.posts).filter(
+    (p) => p.fb_post_id || p.ig_media_id
+  ).length;
+  const totalStoriesDone = Object.values(state.stories).filter(
+    (s) => s.fb_story_id || s.ig_story_id
+  ).length;
+  console.log(`Posts tracked   : ${totalPostsDone} / ${postsData.posts.length}`);
+  console.log(`Stories tracked : ${totalStoriesDone} / ${storiesData.stories.length}`);
+
+  if (storyWarnings.length > 0) {
+    console.warn("Story warnings:\n  - " + storyWarnings.join("\n  - "));
+  }
+  if (criticalErrors.length > 0) {
+    console.error("Critical errors:\n  - " + criticalErrors.join("\n  - "));
+    process.exitCode = 1;
+  }
+}
+
+main().catch((err) => {
+  console.error("FATAL:", err.message);
+  process.exit(1);
+});

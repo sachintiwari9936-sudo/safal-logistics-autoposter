@@ -1,0 +1,15 @@
+{
+  "name": "safal-logistics-meta-auto-poster",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Cloud auto-poster for Safal Logistics (Facebook Page + Instagram Feed & Stories) via GitHub Actions and Meta Graph API",
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "publish": "node scripts/publish.mjs",
+    "dry-run": "DRY_RUN=true node scripts/publish.mjs",
+    "token": "node scripts/get_permanent_token.mjs"
+  }
+}

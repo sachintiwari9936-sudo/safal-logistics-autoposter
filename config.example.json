@@ -1,0 +1,12 @@
+{
+  "graph_api_version": "v26.0",
+  "timezone": "Asia/Kolkata",
+  "daily_slots_ist": [
+    { "slot": 1, "time_ist": "09:00", "cron_utc": "30 3 * * *", "story": "Morning Story (Days 1-40)" },
+    { "slot": 2, "time_ist": "12:00", "cron_utc": "30 6 * * *", "story": null },
+    { "slot": 3, "time_ist": "15:00", "cron_utc": "30 9 * * *", "story": null },
+    { "slot": 4, "time_ist": "18:00", "cron_utc": "30 12 * * *", "story": "Evening Story (Days 1-25)" },
+    { "slot": 5, "time_ist": "21:00", "cron_utc": "30 15 * * *", "story": null }
+  ],
+  "notes": "Set MEDIA_BASE_URL, START_DATE (optional YYYY-MM-DD), FB_PAGE_ID, IG_USER_ID, and META_ACCESS_TOKEN in GitHub Repo Settings -> Secrets and variables -> Actions."
+}

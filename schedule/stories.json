@@ -1,0 +1,527 @@
+{
+  "generated_at": "2026-12-21T07:21:21.775Z",
+  "total_days": 40,
+  "total_stories": 65,
+  "stories": [
+    {
+      "id": "STORY_001",
+      "day": 1,
+      "slot": 1,
+      "time_ist": "09:00",
+      "file": "01_India_Dubai_UAE_Reel_Story.jpg",
+      "media_path": "media/stories/01_India_Dubai_UAE_Reel_Story.jpg"
+    },
+    {
+      "id": "STORY_002",
+      "day": 1,
+      "slot": 4,
+      "time_ist": "18:00",
+      "file": "02_India_Abu_Dhabi_UAE_Reel_Story.jpg",
+      "media_path": "media/stories/02_India_Abu_Dhabi_UAE_Reel_Story.jpg"
+    },
+    {
+      "id": "STORY_003",
+      "day": 2,
+      "slot": 1,
+      "time_ist": "09:00",
+      "file": "03_India_Saudi_Arabia_Reel_Story.jpg",
+      "media_path": "media/stories/03_India_Saudi_Arabia_Reel_Story.jpg"
+    },
+    {
+      "id": "STORY_004",
+      "day": 2,
+      "slot": 4,
+      "time_ist": "18:00",
+      "file": "04_India_Qatar_Reel_Story.jpg",
+      "media_path": "media/stories/04_India_Qatar_Reel_Story.jpg"
+    },
+    {
+      "id": "STORY_005",
+      "day": 3,
+      "slot": 1,
+      "time_ist": "09:00",
+      "file": "05_India_Kuwait_Reel_Story.jpg",
+      "media_path": "media/stories/05_India_Kuwait_Reel_Story.jpg"
+    },
+    {
+      "id": "STORY_006",
+      "day": 3,
+      "slot": 4,
+      "time_ist": "18:00",
+      "file": "06_India_Oman_Reel_Story.jpg",
+      "media_path": "media/stories/06_India_Oman_Reel_Story.jpg"
+    },
+    {
+      "id": "STORY_007",
+      "day": 4,
+      "slot": 1,
+      "time_ist": "09:00",
+      "file": "07_India_Bahrain_Reel_Story.jpg",
+      "media_path": "media/stories/07_India_Bahrain_Reel_Story.jpg"
+    },
+    {
+      "id": "STORY_008",
+      "day": 4,
+      "slot": 4,
+      "time_ist": "18:00",
+      "file": "08_India_Jordan_Reel_Story.jpg",
+      "media_path": "media/stories/08_India_Jordan_Reel_Story.jpg"
+    },
+    {
+      "id": "STORY_009",
+      "day": 5,
+      "slot": 1,
+      "time_ist": "09:00",
+      "file": "09_India_Israel_Reel_Story.jpg",
+      "media_path": "media/stories/09_India_Israel_Reel_Story.jpg"
+    },
+    {
+      "id": "STORY_010",
+      "day": 5,
+      "slot": 4,
+      "time_ist": "18:00",
+      "file": "10_India_Iraq_Reel_Story.jpg",
+      "media_path": "media/stories/10_India_Iraq_Reel_Story.jpg"
+    },
+    {
+      "id": "STORY_011",
+      "day": 6,
+      "slot": 1,
+      "time_ist": "09:00",
+      "file": "11_India_United_Kingdom_Reel_Story.jpg",
+      "media_path": "media/stories/11_India_United_Kingdom_Reel_Story.jpg"
+    },
+    {
+      "id": "STORY_012",
+      "day": 6,
+      "slot": 4,
+      "time_ist": "18:00",
+      "file": "12_India_Germany_Reel_Story.jpg",
+      "media_path": "media/stories/12_India_Germany_Reel_Story.jpg"
+    },
+    {
+      "id": "STORY_013",
+      "day": 7,
+      "slot": 1,
+      "time_ist": "09:00",
+      "file": "13_India_Netherlands_Reel_Story.jpg",
+      "media_path": "media/stories/13_India_Netherlands_Reel_Story.jpg"
+    },
+    {
+      "id": "STORY_014",
+      "day": 7,
+      "slot": 4,
+      "time_ist": "18:00",
+      "file": "14_India_France_Reel_Story.jpg",
+      "media_path": "media/stories/14_India_France_Reel_Story.jpg"
+    },
+    {
+      "id": "STORY_015",
+      "day": 8,
+      "slot": 1,
+      "time_ist": "09:00",
+      "file": "15_India_Italy_Reel_Story.jpg",
+      "media_path": "media/stories/15_India_Italy_Reel_Story.jpg"
+    },
+    {
+      "id": "STORY_016",
+      "day": 8,
+      "slot": 4,
+      "time_ist": "18:00",
+      "file": "16_India_Spain_Reel_Story.jpg",
+      "media_path": "media/stories/16_India_Spain_Reel_Story.jpg"
+    },
+    {
+      "id": "STORY_017",
+      "day": 9,
+      "slot": 1,
+      "time_ist": "09:00",
+      "file": "17_India_Belgium_Reel_Story.jpg",
+      "media_path": "media/stories/17_India_Belgium_Reel_Story.jpg"
+    },
+    {
+      "id": "STORY_018",
+      "day": 9,
+      "slot": 4,
+      "time_ist": "18:00",
+      "file": "18_India_Poland_Reel_Story.jpg",
+      "media_path": "media/stories/18_India_Poland_Reel_Story.jpg"
+    },
+    {
+      "id": "STORY_019",
+      "day": 10,
+      "slot": 1,
+      "time_ist": "09:00",
+      "file": "19_India_Turkey_Reel_Story.jpg",
+      "media_path": "media/stories/19_India_Turkey_Reel_Story.jpg"
+    },
+    {
+      "id": "STORY_020",
+      "day": 10,
+      "slot": 4,
+      "time_ist": "18:00",
+      "file": "20_India_Switzerland_Reel_Story.jpg",
+      "media_path": "media/stories/20_India_Switzerland_Reel_Story.jpg"
+    },
+    {
+      "id": "STORY_021",
+      "day": 11,
+      "slot": 1,
+      "time_ist": "09:00",
+      "file": "21_India_Sweden_Reel_Story.jpg",
+      "media_path": "media/stories/21_India_Sweden_Reel_Story.jpg"
+    },
+    {
+      "id": "STORY_022",
+      "day": 11,
+      "slot": 4,
+      "time_ist": "18:00",
+      "file": "22_India_Norway_Reel_Story.jpg",
+      "media_path": "media/stories/22_India_Norway_Reel_Story.jpg"
+    },
+    {
+      "id": "STORY_023",
+      "day": 12,
+      "slot": 1,
+      "time_ist": "09:00",
+      "file": "23_India_Denmark_Reel_Story.jpg",
+      "media_path": "media/stories/23_India_Denmark_Reel_Story.jpg"
+    },
+    {
+      "id": "STORY_024",
+      "day": 12,
+      "slot": 4,
+      "time_ist": "18:00",
+      "file": "24_India_Portugal_Reel_Story.jpg",
+      "media_path": "media/stories/24_India_Portugal_Reel_Story.jpg"
+    },
+    {
+      "id": "STORY_025",
+      "day": 13,
+      "slot": 1,
+      "time_ist": "09:00",
+      "file": "25_India_Greece_Reel_Story.jpg",
+      "media_path": "media/stories/25_India_Greece_Reel_Story.jpg"
+    },
+    {
+      "id": "STORY_026",
+      "day": 13,
+      "slot": 4,
+      "time_ist": "18:00",
+      "file": "26_India_Ireland_Reel_Story.jpg",
+      "media_path": "media/stories/26_India_Ireland_Reel_Story.jpg"
+    },
+    {
+      "id": "STORY_027",
+      "day": 14,
+      "slot": 1,
+      "time_ist": "09:00",
+      "file": "27_India_USA_Reel_Story.jpg",
+      "media_path": "media/stories/27_India_USA_Reel_Story.jpg"
+    },
+    {
+      "id": "STORY_028",
+      "day": 14,
+      "slot": 4,
+      "time_ist": "18:00",
+      "file": "28_India_Canada_Reel_Story.jpg",
+      "media_path": "media/stories/28_India_Canada_Reel_Story.jpg"
+    },
+    {
+      "id": "STORY_029",
+      "day": 15,
+      "slot": 1,
+      "time_ist": "09:00",
+      "file": "29_India_Mexico_Reel_Story.jpg",
+      "media_path": "media/stories/29_India_Mexico_Reel_Story.jpg"
+    },
+    {
+      "id": "STORY_030",
+      "day": 15,
+      "slot": 4,
+      "time_ist": "18:00",
+      "file": "30_India_Singapore_Reel_Story.jpg",
+      "media_path": "media/stories/30_India_Singapore_Reel_Story.jpg"
+    },
+    {
+      "id": "STORY_031",
+      "day": 16,
+      "slot": 1,
+      "time_ist": "09:00",
+      "file": "31_India_China_Reel_Story.jpg",
+      "media_path": "media/stories/31_India_China_Reel_Story.jpg"
+    },
+    {
+      "id": "STORY_032",
+      "day": 16,
+      "slot": 4,
+      "time_ist": "18:00",
+      "file": "32_India_Hong_Kong_Reel_Story.jpg",
+      "media_path": "media/stories/32_India_Hong_Kong_Reel_Story.jpg"
+    },
+    {
+      "id": "STORY_033",
+      "day": 17,
+      "slot": 1,
+      "time_ist": "09:00",
+      "file": "33_India_Japan_Reel_Story.jpg",
+      "media_path": "media/stories/33_India_Japan_Reel_Story.jpg"
+    },
+    {
+      "id": "STORY_034",
+      "day": 17,
+      "slot": 4,
+      "time_ist": "18:00",
+      "file": "34_India_South_Korea_Reel_Story.jpg",
+      "media_path": "media/stories/34_India_South_Korea_Reel_Story.jpg"
+    },
+    {
+      "id": "STORY_035",
+      "day": 18,
+      "slot": 1,
+      "time_ist": "09:00",
+      "file": "35_India_Malaysia_Reel_Story.jpg",
+      "media_path": "media/stories/35_India_Malaysia_Reel_Story.jpg"
+    },
+    {
+      "id": "STORY_036",
+      "day": 18,
+      "slot": 4,
+      "time_ist": "18:00",
+      "file": "36_India_Thailand_Reel_Story.jpg",
+      "media_path": "media/stories/36_India_Thailand_Reel_Story.jpg"
+    },
+    {
+      "id": "STORY_037",
+      "day": 19,
+      "slot": 1,
+      "time_ist": "09:00",
+      "file": "37_India_Vietnam_Reel_Story.jpg",
+      "media_path": "media/stories/37_India_Vietnam_Reel_Story.jpg"
+    },
+    {
+      "id": "STORY_038",
+      "day": 19,
+      "slot": 4,
+      "time_ist": "18:00",
+      "file": "38_India_Indonesia_Reel_Story.jpg",
+      "media_path": "media/stories/38_India_Indonesia_Reel_Story.jpg"
+    },
+    {
+      "id": "STORY_039",
+      "day": 20,
+      "slot": 1,
+      "time_ist": "09:00",
+      "file": "39_India_Philippines_Reel_Story.jpg",
+      "media_path": "media/stories/39_India_Philippines_Reel_Story.jpg"
+    },
+    {
+      "id": "STORY_040",
+      "day": 20,
+      "slot": 4,
+      "time_ist": "18:00",
+      "file": "40_India_Taiwan_Reel_Story.jpg",
+      "media_path": "media/stories/40_India_Taiwan_Reel_Story.jpg"
+    },
+    {
+      "id": "STORY_041",
+      "day": 21,
+      "slot": 1,
+      "time_ist": "09:00",
+      "file": "41_India_Sri_Lanka_Reel_Story.jpg",
+      "media_path": "media/stories/41_India_Sri_Lanka_Reel_Story.jpg"
+    },
+    {
+      "id": "STORY_042",
+      "day": 21,
+      "slot": 4,
+      "time_ist": "18:00",
+      "file": "42_India_Bangladesh_Reel_Story.jpg",
+      "media_path": "media/stories/42_India_Bangladesh_Reel_Story.jpg"
+    },
+    {
+      "id": "STORY_043",
+      "day": 22,
+      "slot": 1,
+      "time_ist": "09:00",
+      "file": "43_India_Maldives_Reel_Story.jpg",
+      "media_path": "media/stories/43_India_Maldives_Reel_Story.jpg"
+    },
+    {
+      "id": "STORY_044",
+      "day": 22,
+      "slot": 4,
+      "time_ist": "18:00",
+      "file": "44_India_Australia_Reel_Story.jpg",
+      "media_path": "media/stories/44_India_Australia_Reel_Story.jpg"
+    },
+    {
+      "id": "STORY_045",
+      "day": 23,
+      "slot": 1,
+      "time_ist": "09:00",
+      "file": "45_India_New_Zealand_Reel_Story.jpg",
+      "media_path": "media/stories/45_India_New_Zealand_Reel_Story.jpg"
+    },
+    {
+      "id": "STORY_046",
+      "day": 23,
+      "slot": 4,
+      "time_ist": "18:00",
+      "file": "46_India_South_Africa_Reel_Story.jpg",
+      "media_path": "media/stories/46_India_South_Africa_Reel_Story.jpg"
+    },
+    {
+      "id": "STORY_047",
+      "day": 24,
+      "slot": 1,
+      "time_ist": "09:00",
+      "file": "47_India_Kenya_Reel_Story.jpg",
+      "media_path": "media/stories/47_India_Kenya_Reel_Story.jpg"
+    },
+    {
+      "id": "STORY_048",
+      "day": 24,
+      "slot": 4,
+      "time_ist": "18:00",
+      "file": "48_India_Nigeria_Reel_Story.jpg",
+      "media_path": "media/stories/48_India_Nigeria_Reel_Story.jpg"
+    },
+    {
+      "id": "STORY_049",
+      "day": 25,
+      "slot": 1,
+      "time_ist": "09:00",
+      "file": "49_India_Egypt_Reel_Story.jpg",
+      "media_path": "media/stories/49_India_Egypt_Reel_Story.jpg"
+    },
+    {
+      "id": "STORY_050",
+      "day": 25,
+      "slot": 4,
+      "time_ist": "18:00",
+      "file": "50_India_Tanzania_Reel_Story.jpg",
+      "media_path": "media/stories/50_India_Tanzania_Reel_Story.jpg"
+    },
+    {
+      "id": "STORY_051",
+      "day": 26,
+      "slot": 1,
+      "time_ist": "09:00",
+      "file": "51_India_Ghana_Reel_Story.jpg",
+      "media_path": "media/stories/51_India_Ghana_Reel_Story.jpg"
+    },
+    {
+      "id": "STORY_052",
+      "day": 27,
+      "slot": 1,
+      "time_ist": "09:00",
+      "file": "52_India_Morocco_Reel_Story.jpg",
+      "media_path": "media/stories/52_India_Morocco_Reel_Story.jpg"
+    },
+    {
+      "id": "STORY_053",
+      "day": 28,
+      "slot": 1,
+      "time_ist": "09:00",
+      "file": "53_India_Mauritius_Reel_Story.jpg",
+      "media_path": "media/stories/53_India_Mauritius_Reel_Story.jpg"
+    },
+    {
+      "id": "STORY_054",
+      "day": 29,
+      "slot": 1,
+      "time_ist": "09:00",
+      "file": "54_India_Ethiopia_Reel_Story.jpg",
+      "media_path": "media/stories/54_India_Ethiopia_Reel_Story.jpg"
+    },
+    {
+      "id": "STORY_055",
+      "day": 30,
+      "slot": 1,
+      "time_ist": "09:00",
+      "file": "55_India_Algeria_Reel_Story.jpg",
+      "media_path": "media/stories/55_India_Algeria_Reel_Story.jpg"
+    },
+    {
+      "id": "STORY_056",
+      "day": 31,
+      "slot": 1,
+      "time_ist": "09:00",
+      "file": "56_India_Senegal_Reel_Story.jpg",
+      "media_path": "media/stories/56_India_Senegal_Reel_Story.jpg"
+    },
+    {
+      "id": "STORY_057",
+      "day": 32,
+      "slot": 1,
+      "time_ist": "09:00",
+      "file": "57_India_Brazil_Reel_Story.jpg",
+      "media_path": "media/stories/57_India_Brazil_Reel_Story.jpg"
+    },
+    {
+      "id": "STORY_058",
+      "day": 33,
+      "slot": 1,
+      "time_ist": "09:00",
+      "file": "58_India_Chile_Reel_Story.jpg",
+      "media_path": "media/stories/58_India_Chile_Reel_Story.jpg"
+    },
+    {
+      "id": "STORY_059",
+      "day": 34,
+      "slot": 1,
+      "time_ist": "09:00",
+      "file": "59_India_Colombia_Reel_Story.jpg",
+      "media_path": "media/stories/59_India_Colombia_Reel_Story.jpg"
+    },
+    {
+      "id": "STORY_060",
+      "day": 35,
+      "slot": 1,
+      "time_ist": "09:00",
+      "file": "60_India_Argentina_Reel_Story.jpg",
+      "media_path": "media/stories/60_India_Argentina_Reel_Story.jpg"
+    },
+    {
+      "id": "STORY_061",
+      "day": 36,
+      "slot": 1,
+      "time_ist": "09:00",
+      "file": "61_India_Peru_Reel_Story.jpg",
+      "media_path": "media/stories/61_India_Peru_Reel_Story.jpg"
+    },
+    {
+      "id": "STORY_062",
+      "day": 37,
+      "slot": 1,
+      "time_ist": "09:00",
+      "file": "62_India_Russia_Reel_Story.jpg",
+      "media_path": "media/stories/62_India_Russia_Reel_Story.jpg"
+    },
+    {
+      "id": "STORY_063",
+      "day": 38,
+      "slot": 1,
+      "time_ist": "09:00",
+      "file": "63_India_Kazakhstan_Reel_Story.jpg",
+      "media_path": "media/stories/63_India_Kazakhstan_Reel_Story.jpg"
+    },
+    {
+      "id": "STORY_064",
+      "day": 39,
+      "slot": 1,
+      "time_ist": "09:00",
+      "file": "64_India_Uzbekistan_Reel_Story.jpg",
+      "media_path": "media/stories/64_India_Uzbekistan_Reel_Story.jpg"
+    },
+    {
+      "id": "STORY_065",
+      "day": 40,
+      "slot": 1,
+      "time_ist": "09:00",
+      "file": "65_India_Finland_Reel_Story.jpg",
+      "media_path": "media/stories/65_India_Finland_Reel_Story.jpg"
+    }
+  ]
+}
