@@ -60,6 +60,18 @@
       "fb2_posted_at": "2026-12-22T04:23:52.311Z",
       "ig_media_id": "18007012164042448",
       "ig_posted_at": "2026-12-22T04:24:00.621Z"
+    },
+    "SEA_004": {
+      "day": 2,
+      "slot": 1,
+      "category": "SEA",
+      "file": "SEA_004_Kandla_Port_Deendayal_to_Hamad_Port.jpg",
+      "fb_post_id": "1252493034607735_122124409461407777",
+      "fb_posted_at": "2026-12-22T07:40:54.627Z",
+      "fb2_post_id": "1141648122373330_122144130951377092",
+      "fb2_posted_at": "2026-12-22T07:40:59.039Z",
+      "ig_media_id": "18115261178461332",
+      "ig_posted_at": "2026-12-22T07:41:14.533Z"
     }
   },
   "stories": {
@@ -84,7 +96,18 @@
       "fb2_posted_at": "2026-12-21T16:16:48.966Z",
       "ig_story_id": "18039864284897164",
       "ig_posted_at": "2026-12-21T16:16:55.871Z"
+    },
+    "STORY_003": {
+      "day": 2,
+      "slot": 1,
+      "file": "03_India_Saudi_Arabia_Reel_Story.jpg",
+      "fb_story_id": "2219822305340980",
+      "fb_posted_at": "2026-12-22T07:41:24.064Z",
+      "fb2_story_id": "1179046151130995",
+      "fb2_posted_at": "2026-12-22T07:41:32.245Z",
+      "ig_story_id": "18277233931306718",
+      "ig_posted_at": "2026-12-22T07:41:41.621Z"
     }
   },
-  "last_run_utc": "2026-12-22T04:24:00.622Z"
+  "last_run_utc": "2026-12-22T07:41:41.621Z"
 }
