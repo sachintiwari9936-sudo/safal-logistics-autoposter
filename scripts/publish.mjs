@@ -205,6 +205,23 @@ function selectTarget(posts, stories, state, istNow) {
   };
 }
 
+function isTransientGraphError(err, status = 0) {
+  const meta = err?.metaError;
+  if (meta) {
+    if (meta.code === 190 || meta.code === 200 || meta.error_subcode === 5258005) {
+      return false;
+    }
+    if (meta.is_transient === true || meta.code === 2 || meta.code === 1) {
+      return true;
+    }
+  }
+  if (status >= 500) return true;
+  if (err?.name === "TimeoutError" || err?.name === "AbortError" || err?.name === "TypeError") {
+    return true;
+  }
+  return Boolean(err?.isNetworkOrTimeout);
+}
+
 async function graphRequest(endpoint, { method = "GET", params = {}, token = ACCESS_TOKEN } = {}) {
   const url = new URL(`${GRAPH_BASE}/${endpoint.replace(/^\/+/, "")}`);
   const payload = new URLSearchParams();
@@ -215,37 +232,77 @@ async function graphRequest(endpoint, { method = "GET", params = {}, token = ACC
   }
   payload.set("access_token", token);
 
-  let response;
   if (method === "GET") {
     for (const [k, v] of payload.entries()) {
       url.searchParams.set(k, v);
     }
-    response = await fetch(url, { method: "GET" });
-  } else {
-    response = await fetch(url, {
-      method,
-      headers: { "Content-Type": "application/x-www-form-urlencoded" },
-      body: payload.toString(),
-    });
   }
 
-  const text = await response.text();
-  let json;
-  try {
-    json = text ? JSON.parse(text) : {};
-  } catch {
-    throw new Error(`Meta API returned non-JSON (${response.status}): ${text.slice(0, 300)}`);
-  }
+  const retryDelays = [2000, 5000];
+  const maxAttempts = 3;
 
-  if (!response.ok || json.error) {
-    const err = json.error || {};
-    const detail = `${err.message || response.statusText} (code=${err.code ?? "?"}, subcode=${err.error_subcode ?? "?"}, transient=${err.is_transient ?? false})`;
-    const error = new Error(`Meta Graph API error on ${endpoint}: ${detail}`);
-    error.metaError = err;
-    throw error;
-  }
+  for (let attempt = 1; attempt <= maxAttempts; attempt++) {
+    let status = 0;
+    try {
+      const fetchOpts =
+        method === "GET"
+          ? { method: "GET", signal: AbortSignal.timeout(45000) }
+          : {
+              method,
+              headers: { "Content-Type": "application/x-www-form-urlencoded" },
+              body: payload.toString(),
+              signal: AbortSignal.timeout(45000),
+            };
 
-  return json;
+      let response;
+      try {
+        response = await fetch(url, fetchOpts);
+        status = response.status;
+      } catch (networkErr) {
+        const err = new Error(`Network/timeout error on ${endpoint}: ${networkErr.message}`);
+        err.cause = networkErr;
+        err.isNetworkOrTimeout = true;
+        throw err;
+      }
+
+      const text = await response.text();
+      let json;
+      try {
+        json = text ? JSON.parse(text) : {};
+      } catch {
+        const err = new Error(`Meta API returned non-JSON (${response.status}): ${text.slice(0, 300)}`);
+        err.httpStatus = response.status;
+        throw err;
+      }
+
+      if (!response.ok || json.error) {
+        const err = json.error || {};
+        const detail = `${err.message || response.statusText} (code=${err.code ?? "?"}, subcode=${err.error_subcode ?? "?"}, transient=${err.is_transient ?? false})`;
+        const error = new Error(`Meta Graph API error on ${endpoint}: ${detail}`);
+        error.metaError = err;
+        error.httpStatus = response.status;
+        if (err.code === 190 || err.code === 200 || err.error_subcode === 5258005) {
+          console.error(
+            `[AUTH/PERMISSION DIAGNOSTIC] Meta API error on ${endpoint} (code=${err.code ?? "?"}, subcode=${err.error_subcode ?? "?"}). Check Meta Developer Account verification/checkpoint, App Live mode, and access token validity.`
+          );
+        }
+        throw error;
+      }
+
+      return json;
+    } catch (err) {
+      const canRetry = attempt < maxAttempts && isTransientGraphError(err, err.httpStatus ?? status);
+      if (canRetry) {
+        const delayMs = retryDelays[attempt - 1] ?? 5000;
+        console.warn(
+          `[graphRequest] Transient error on ${endpoint} (attempt ${attempt}/${maxAttempts}), retrying in ${delayMs}ms: ${err.message}`
+        );
+        await sleep(delayMs);
+        continue;
+      }
+      throw err;
+    }
+  }
 }
 
 async function waitForIgContainer(creationId, maxAttempts = 15, delayMs = 3000) {
