@@ -28,25 +28,26 @@ on:
 
 permissions:
   contents: write
+  issues: write
 
 concurrency:
-  group: safal-meta-autoposter
+  group: safal-autopost
   cancel-in-progress: false
 
 jobs:
   publish:
     runs-on: ubuntu-latest
-    timeout-minutes: 10
+    timeout-minutes: 15
     steps:
       - name: Checkout repository
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7.0.1
         with:
           ref: main
 
-      - name: Setup Node.js 20
-        uses: actions/setup-node@v4
+      - name: Setup Node.js 24
+        uses: actions/setup-node@v7.2.0
         with:
-          node-version: "20"
+          node-version: "24"
 
       - name: Run Meta Graph API Publisher
         env:
@@ -72,7 +73,7 @@ jobs:
       - name: Commit updated state/posted.json
         if: always() && !(github.event_name == 'workflow_dispatch' && inputs.dry_run)
         run: |
-          if git diff --quiet state/posted.json; then
+          if [ -z "$(git status --porcelain state/posted.json)" ]; then
             echo "No state changes to commit."
             exit 0
           fi
@@ -80,4 +81,33 @@ jobs:
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add state/posted.json
           git commit -m "chore: update posted state [skip ci]"
-          git push origin main
+          for attempt in 1 2 3; do
+            git pull --rebase --autostash origin main && git push origin main && exit 0
+            echo "Push attempt $attempt failed, retrying..."
+            sleep 3
+          done
+          exit 1
+
+      - name: Alert on failure (GitHub Issue)
+        if: failure()
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+        run: |
+          UTC_NOW=$(date -u +"%Y-%m-%dT%H:%M:%SZ")
+          TITLE="Auto-Poster Alert: Workflow Failed"
+          EXISTING=$(gh issue list --state open --search "\"${TITLE}\" in:title" --json number,title --jq ".[] | select(.title == \"${TITLE}\") | .number" | head -n 1)
+          BODY=$(printf '%s\n' \
+            "The **Safal Logistics Daily FB & IG Auto-Poster** workflow failed at `${UTC_NOW}`." \
+            "" \
+            "- **Failed Run:** ${RUN_URL}" \
+            "" \
+            "### Quick Checklist" \
+            "- [ ] Check Meta Developer Account verification / security checkpoint (developers.facebook.com)" \
+            "- [ ] Check `Safal Logistics AutoPoster` (1894233188275643) is in **Live** mode and has 0 Required Actions" \
+            "- [ ] Check `META_ACCESS_TOKEN` / `META_ACCESS_TOKEN_2` validity")
+          if [ -n "$EXISTING" ]; then
+            gh issue comment "$EXISTING" --body "$BODY"
+          else
+            gh issue create --title "$TITLE" --body "$BODY"
+          fi
