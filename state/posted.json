@@ -120,6 +120,18 @@
       "fb2_posted_at": "2026-12-25T10:16:00.730Z",
       "ig_media_id": "18136990627899580",
       "ig_posted_at": "2026-12-25T10:16:09.040Z"
+    },
+    "SEA_007": {
+      "day": 3,
+      "slot": 1,
+      "category": "SEA",
+      "file": "SEA_007_Kolkata_Haldia_Port_to_Khalifa_Bin_Salman_Port.jpg",
+      "fb_post_id": "1252493034607735_122124746817407777",
+      "fb_posted_at": "2026-12-25T13:27:18.430Z",
+      "fb2_post_id": "1141648122373330_122144774637377092",
+      "fb2_posted_at": "2026-12-25T13:27:22.986Z",
+      "ig_media_id": "18477985195136465",
+      "ig_posted_at": "2026-12-25T13:27:34.373Z"
     }
   },
   "stories": {
@@ -166,7 +178,18 @@
       "fb2_posted_at": "2026-12-25T08:21:13.126Z",
       "ig_story_id": "18005657772031603",
       "ig_posted_at": "2026-12-25T08:21:23.563Z"
+    },
+    "STORY_005": {
+      "day": 3,
+      "slot": 1,
+      "file": "05_India_Kuwait_Reel_Story.jpg",
+      "fb_story_id": "2260492531517255",
+      "fb_posted_at": "2026-12-25T13:27:41.963Z",
+      "fb2_story_id": "1799943757736246",
+      "fb2_posted_at": "2026-12-25T13:27:49.854Z",
+      "ig_story_id": "18042731828851582",
+      "ig_posted_at": "2026-12-25T13:27:55.706Z"
     }
   },
-  "last_run_utc": "2026-12-25T10:16:09.040Z"
+  "last_run_utc": "2026-12-25T13:27:55.706Z"
 }
