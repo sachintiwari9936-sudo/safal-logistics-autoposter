@@ -240,6 +240,18 @@
       "fb2_posted_at": "2026-12-27T13:24:40.622Z",
       "ig_media_id": "18402937519205398",
       "ig_posted_at": "2026-12-27T13:24:50.186Z"
+    },
+    "SEA_013": {
+      "day": 5,
+      "slot": 1,
+      "category": "SEA",
+      "file": "SEA_013_Krishnapatnam_Port_to_Port_of_Rotterdam.jpg",
+      "fb_post_id": "1252493034607735_122124974337407777",
+      "fb_posted_at": "2026-12-27T16:00:08.811Z",
+      "fb2_post_id": "1141648122373330_122145158265377092",
+      "fb2_posted_at": "2026-12-27T16:00:13.068Z",
+      "ig_media_id": "18155809720561648",
+      "ig_posted_at": "2026-12-27T16:00:21.815Z"
     }
   },
   "stories": {
@@ -330,7 +342,18 @@
       "fb2_posted_at": "2026-12-27T10:09:21.554Z",
       "ig_story_id": "18080415212787021",
       "ig_posted_at": "2026-12-27T10:09:28.439Z"
+    },
+    "STORY_009": {
+      "day": 5,
+      "slot": 1,
+      "file": "09_India_Israel_Reel_Story.jpg",
+      "fb_story_id": "1810884124034358",
+      "fb_posted_at": "2026-12-27T16:00:31.000Z",
+      "fb2_story_id": "1512250624363746",
+      "fb2_posted_at": "2026-12-27T16:00:38.375Z",
+      "ig_story_id": "18187440685436314",
+      "ig_posted_at": "2026-12-27T16:00:47.338Z"
     }
   },
-  "last_run_utc": "2026-12-27T13:24:50.186Z"
+  "last_run_utc": "2026-12-27T16:00:47.338Z"
 }
