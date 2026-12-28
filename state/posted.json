@@ -312,6 +312,20 @@
       "fb2_posted_at": "2026-12-28T16:18:20.891Z",
       "ig_media_id": "17948478846380505",
       "ig_posted_at": "2026-12-28T16:18:28.889Z"
+    },
+    "AIR_011": {
+      "day": 6,
+      "slot": 2,
+      "category": "AIR",
+      "file": "AIR_011_BOM_to_LHR_London_Heathrow.jpg",
+      "fb_post_id": "1252493034607735_122125095411407777",
+      "fb_posted_at": "2026-12-28T18:11:42.831Z",
+      "fb2_post_id": "1141648122373330_122145380793377092",
+      "fb2_posted_at": "2026-12-28T18:11:46.044Z",
+      "ig_media_id": "18127474400090058",
+      "ig_posted_at": "2026-12-28T18:11:53.507Z",
+      "linkedin_post_id": "urn:li:share:7543378208222707712",
+      "linkedin_posted_at": "2026-12-28T18:11:54.276Z"
     }
   },
   "stories": {
@@ -437,5 +451,5 @@
       "ig_posted_at": "2026-12-28T16:18:49.044Z"
     }
   },
-  "last_run_utc": "2026-12-28T16:18:49.045Z"
+  "last_run_utc": "2026-12-28T18:11:54.276Z"
 }
