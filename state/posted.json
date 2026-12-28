@@ -300,6 +300,18 @@
       "fb2_posted_at": "2026-12-28T13:40:55.696Z",
       "ig_media_id": "17963066511317181",
       "ig_posted_at": "2026-12-28T13:41:04.361Z"
+    },
+    "SEA_016": {
+      "day": 6,
+      "slot": 1,
+      "category": "SEA",
+      "file": "SEA_016_Chennai_Port_to_Port_of_Valencia.jpg",
+      "fb_post_id": "1252493034607735_122125085475407777",
+      "fb_posted_at": "2026-12-28T16:18:18.004Z",
+      "fb2_post_id": "1141648122373330_122145366195377092",
+      "fb2_posted_at": "2026-12-28T16:18:20.891Z",
+      "ig_media_id": "17948478846380505",
+      "ig_posted_at": "2026-12-28T16:18:28.889Z"
     }
   },
   "stories": {
@@ -412,7 +424,18 @@
       "fb2_posted_at": "2026-12-28T10:26:23.234Z",
       "ig_story_id": "18125422057749279",
       "ig_posted_at": "2026-12-28T10:26:29.970Z"
+    },
+    "STORY_011": {
+      "day": 6,
+      "slot": 1,
+      "file": "11_India_United_Kingdom_Reel_Story.jpg",
+      "fb_story_id": "1739382207785023",
+      "fb_posted_at": "2026-12-28T16:18:35.411Z",
+      "fb2_story_id": "1984053439234494",
+      "fb2_posted_at": "2026-12-28T16:18:42.075Z",
+      "ig_story_id": "17904076107393206",
+      "ig_posted_at": "2026-12-28T16:18:49.044Z"
     }
   },
-  "last_run_utc": "2026-12-28T13:41:04.362Z"
+  "last_run_utc": "2026-12-28T16:18:49.045Z"
 }
