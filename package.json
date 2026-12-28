@@ -10,6 +10,7 @@
   "scripts": {
     "publish": "node scripts/publish.mjs",
     "dry-run": "DRY_RUN=true node scripts/publish.mjs",
-    "token": "node scripts/get_permanent_token.mjs"
+    "token": "node scripts/get_permanent_token.mjs",
+    "linkedin-token": "node scripts/get_linkedin_token.mjs"
   }
 }

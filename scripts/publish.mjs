@@ -20,12 +20,16 @@ const PUBLISH_IG_FEED = parseBool(process.env.PUBLISH_IG_FEED, true);
 const PUBLISH_FB_STORY = parseBool(process.env.PUBLISH_FB_STORY, true);
 const PUBLISH_FB2_STORY = parseBool(process.env.PUBLISH_FB2_STORY, true);
 const PUBLISH_IG_STORY = parseBool(process.env.PUBLISH_IG_STORY, true);
+const PUBLISH_LINKEDIN_FEED = parseBool(process.env.PUBLISH_LINKEDIN_FEED, true);
 
 const ACCESS_TOKEN = (process.env.META_ACCESS_TOKEN || "").trim();
 const ACCESS_TOKEN_2 = (process.env.META_ACCESS_TOKEN_2 || "").trim();
 const FB_PAGE_ID = (process.env.FB_PAGE_ID || "").trim();
 const FB_PAGE_ID_2 = (process.env.FB_PAGE_ID_2 || "").trim();
 const IG_USER_ID = (process.env.IG_USER_ID || "").trim();
+const LINKEDIN_ACCESS_TOKEN = (process.env.LINKEDIN_ACCESS_TOKEN || "").trim();
+const LINKEDIN_PERSON_URN = (process.env.LINKEDIN_PERSON_URN || "").trim();
+const LINKEDIN_VERSION = (process.env.LINKEDIN_VERSION || "202607").trim();
 const MEDIA_BASE_URL = (process.env.MEDIA_BASE_URL || "").trim().replace(/\/+$/, "");
 const START_DATE = (process.env.START_DATE || "").trim();
 
@@ -119,6 +123,7 @@ function ensureLocalMediaExists(relativePath) {
 }
 
 const HAS_FB2 = Boolean(FB_PAGE_ID_2 && ACCESS_TOKEN_2);
+const HAS_LINKEDIN = Boolean(LINKEDIN_ACCESS_TOKEN);
 
 function isPostFullyDone(post, state) {
   const rec = state.posts[post.id] || {};
@@ -453,6 +458,122 @@ async function publishIgStory(story, imageUrl) {
   return published.id;
 }
 
+function escapeLinkedInCommentary(text) {
+  // LinkedIn Posts API uses "little" text format; escape reserved punctuation
+  // while leaving #hashtags unescaped so hashtags stay clickable on LinkedIn.
+  return String(text || "").replace(/[\\{}@[\]()<>|*_~]/g, "\\$&");
+}
+
+function getMimeTypeForFile(filePath) {
+  const ext = path.extname(filePath).toLowerCase();
+  if (ext === ".png") return "image/png";
+  if (ext === ".gif") return "image/gif";
+  return "image/jpeg";
+}
+
+async function resolveLinkedInAuthorUrn() {
+  if (LINKEDIN_PERSON_URN) {
+    return LINKEDIN_PERSON_URN.startsWith("urn:li:")
+      ? LINKEDIN_PERSON_URN
+      : `urn:li:person:${LINKEDIN_PERSON_URN}`;
+  }
+  const res = await fetch("https://api.linkedin.com/v2/userinfo", {
+    headers: { Authorization: `Bearer ${LINKEDIN_ACCESS_TOKEN}` },
+  });
+  const text = await res.text();
+  let json;
+  try {
+    json = text ? JSON.parse(text) : {};
+  } catch {
+    throw new Error(`LinkedIn /v2/userinfo returned non-JSON (${res.status}): ${text.slice(0, 200)}`);
+  }
+  if (!res.ok || !json.sub) {
+    throw new Error(`LinkedIn /v2/userinfo error (${res.status}): ${JSON.stringify(json)}`);
+  }
+  console.log(`[LINKEDIN] Resolved author URN for "${json.name || json.sub}" -> urn:li:person:${json.sub}`);
+  return `urn:li:person:${json.sub}`;
+}
+
+async function publishLinkedInFeed(post, localImagePath, authorUrn) {
+  console.log(`[LINKEDIN FEED] Initializing image upload for ${post.id}: ${post.title}`);
+  const initRes = await fetch("https://api.linkedin.com/rest/images?action=initializeUpload", {
+    method: "POST",
+    headers: {
+      Authorization: `Bearer ${LINKEDIN_ACCESS_TOKEN}`,
+      "LinkedIn-Version": LINKEDIN_VERSION,
+      "X-Restli-Protocol-Version": "2.0.0",
+      "Content-Type": "application/json",
+    },
+    body: JSON.stringify({
+      initializeUploadRequest: { owner: authorUrn },
+    }),
+  });
+  const initText = await initRes.text();
+  let initJson;
+  try {
+    initJson = initText ? JSON.parse(initText) : {};
+  } catch {
+    throw new Error(`LinkedIn initializeUpload non-JSON (${initRes.status}): ${initText.slice(0, 200)}`);
+  }
+  if (!initRes.ok || !initJson.value?.uploadUrl || !initJson.value?.image) {
+    throw new Error(`LinkedIn initializeUpload error (${initRes.status}): ${JSON.stringify(initJson)}`);
+  }
+
+  const { uploadUrl, image: imageUrn } = initJson.value;
+  const imageBuffer = fs.readFileSync(localImagePath);
+  const uploadRes = await fetch(uploadUrl, {
+    method: "PUT",
+    headers: {
+      Authorization: `Bearer ${LINKEDIN_ACCESS_TOKEN}`,
+      "Content-Type": getMimeTypeForFile(localImagePath),
+    },
+    body: imageBuffer,
+  });
+  if (!uploadRes.ok) {
+    const errText = await uploadRes.text();
+    throw new Error(`LinkedIn image upload failed (${uploadRes.status}): ${errText.slice(0, 200)}`);
+  }
+
+  const postRes = await fetch("https://api.linkedin.com/rest/posts", {
+    method: "POST",
+    headers: {
+      Authorization: `Bearer ${LINKEDIN_ACCESS_TOKEN}`,
+      "LinkedIn-Version": LINKEDIN_VERSION,
+      "X-Restli-Protocol-Version": "2.0.0",
+      "Content-Type": "application/json",
+    },
+    body: JSON.stringify({
+      author: authorUrn,
+      commentary: escapeLinkedInCommentary(post.caption),
+      visibility: "PUBLIC",
+      distribution: {
+        feedDistribution: "MAIN_FEED",
+        targetEntities: [],
+        thirdPartyDistributionChannels: [],
+      },
+      content: {
+        media: {
+          id: imageUrn,
+          altText: String(post.title || "SAFAL Logistics freight route"),
+        },
+      },
+      lifecycleState: "PUBLISHED",
+      isReshareDisabledByAuthor: false,
+    }),
+  });
+  if (!postRes.ok) {
+    const errText = await postRes.text();
+    throw new Error(`LinkedIn /rest/posts error (${postRes.status}): ${errText.slice(0, 300)}`);
+  }
+
+  const postId =
+    postRes.headers.get("x-restli-id") ||
+    postRes.headers.get("x-linkedin-id") ||
+    imageUrn;
+  console.log(`[LINKEDIN FEED] Success -> ${postId}`);
+  return postId;
+}
+
 function validateLiveEnv() {
   const missing = [];
   if (!ACCESS_TOKEN) missing.push("META_ACCESS_TOKEN");
@@ -486,7 +607,7 @@ async function main() {
   console.log(`Mode        : ${DRY_RUN ? "DRY RUN (no live posting)" : "LIVE PUBLISH"}`);
   console.log(`Start Date  : ${START_DATE || "(Queue mode — next unposted)"}`);
   console.log(
-    `Targets     : FB_FEED=${PUBLISH_FB_FEED} FB2_FEED=${HAS_FB2 && PUBLISH_FB2_FEED} IG_FEED=${PUBLISH_IG_FEED} FB_STORY=${PUBLISH_FB_STORY} FB2_STORY=${HAS_FB2 && PUBLISH_FB2_STORY} IG_STORY=${PUBLISH_IG_STORY}`
+    `Targets     : FB_FEED=${PUBLISH_FB_FEED} FB2_FEED=${HAS_FB2 && PUBLISH_FB2_FEED} IG_FEED=${PUBLISH_IG_FEED} LINKEDIN_FEED=${HAS_LINKEDIN && PUBLISH_LINKEDIN_FEED} FB_STORY=${PUBLISH_FB_STORY} FB2_STORY=${HAS_FB2 && PUBLISH_FB2_STORY} IG_STORY=${PUBLISH_IG_STORY}`
   );
   console.log("====================================================");
 
@@ -537,6 +658,14 @@ async function main() {
     HAS_FB2 && (PUBLISH_FB2_FEED || PUBLISH_FB2_STORY)
       ? await resolvePageToken(FB_PAGE_ID_2, ACCESS_TOKEN_2, "FB2")
       : ACCESS_TOKEN_2;
+
+  const linkedinAuthorUrn =
+    HAS_LINKEDIN && PUBLISH_LINKEDIN_FEED
+      ? await resolveLinkedInAuthorUrn().catch((err) => {
+          console.warn(`[LINKEDIN] Could not resolve author URN: ${err.message}`);
+          return null;
+        })
+      : null;
 
   let criticalErrors = [];
   let storyWarnings = [];
@@ -597,6 +726,27 @@ async function main() {
         } catch (err) {
           console.error(`[IG FEED] FAILED: ${err.message}`);
           criticalErrors.push(`IG Feed (${target.post.id}): ${err.message}`);
+        }
+      }
+    }
+
+    if (HAS_LINKEDIN && PUBLISH_LINKEDIN_FEED) {
+      if (rec.linkedin_post_id) {
+        console.log(`[LINKEDIN FEED] Already posted (${rec.linkedin_post_id}). Skipping.`);
+      } else if (!linkedinAuthorUrn) {
+        const msg = `LinkedIn Feed (${target.post.id}): author URN could not be resolved (check LINKEDIN_ACCESS_TOKEN / LINKEDIN_PERSON_URN).`;
+        console.warn(`[LINKEDIN FEED] ${msg}`);
+        storyWarnings.push(msg);
+      } else {
+        try {
+          const localImagePath = ensureLocalMediaExists(target.post.media_path);
+          rec.linkedin_post_id = await publishLinkedInFeed(target.post, localImagePath, linkedinAuthorUrn);
+          rec.linkedin_posted_at = new Date().toISOString();
+          stateChanged = true;
+          saveState(state);
+        } catch (err) {
+          console.warn(`[LINKEDIN FEED] FAILED: ${err.message}`);
+          storyWarnings.push(`LinkedIn Feed (${target.post.id}): ${err.message}`);
         }
       }
     }
