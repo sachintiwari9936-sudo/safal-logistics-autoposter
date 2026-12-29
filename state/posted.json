@@ -364,6 +364,18 @@
       "fb2_posted_at": "2026-12-29T10:22:31.229Z",
       "linkedin_post_id": "urn:li:share:7543622475641675776",
       "linkedin_posted_at": "2026-12-29T10:22:32.141Z"
+    },
+    "SEA_019": {
+      "day": 7,
+      "slot": 1,
+      "category": "SEA",
+      "file": "SEA_019_Tuticorin_Port_V_O_C_to_Port_of_Ambarl.jpg",
+      "fb_post_id": "1252493034607735_122125181139407777",
+      "fb_posted_at": "2026-12-29T13:35:25.197Z",
+      "fb2_post_id": "1141648122373330_122145533139377092",
+      "fb2_posted_at": "2026-12-29T13:35:28.273Z",
+      "linkedin_post_id": "urn:li:share:7543671033883598849",
+      "linkedin_posted_at": "2026-12-29T13:35:29.477Z"
     }
   },
   "stories": {
@@ -496,7 +508,16 @@
       "fb_posted_at": "2026-12-29T07:49:03.631Z",
       "fb2_story_id": "4677143619240659",
       "fb2_posted_at": "2026-12-29T07:49:11.012Z"
+    },
+    "STORY_013": {
+      "day": 7,
+      "slot": 1,
+      "file": "13_India_Netherlands_Reel_Story.jpg",
+      "fb_story_id": "1481565644008954",
+      "fb_posted_at": "2026-12-29T13:35:37.112Z",
+      "fb2_story_id": "1692995685707409",
+      "fb2_posted_at": "2026-12-29T13:35:43.565Z"
     }
   },
-  "last_run_utc": "2026-12-29T10:22:32.142Z"
+  "last_run_utc": "2026-12-29T13:35:43.647Z"
 }
