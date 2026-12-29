@@ -326,6 +326,20 @@
       "ig_posted_at": "2026-12-28T18:11:53.507Z",
       "linkedin_post_id": "urn:li:share:7543378208222707712",
       "linkedin_posted_at": "2026-12-28T18:11:54.276Z"
+    },
+    "SEA_017": {
+      "day": 6,
+      "slot": 3,
+      "category": "SEA",
+      "file": "SEA_017_Kandla_Port_Deendayal_to_Port_of_Antwerp_Bruges.jpg",
+      "fb_post_id": "1252493034607735_122125145223407777",
+      "fb_posted_at": "2026-12-29T05:29:36.371Z",
+      "fb2_post_id": "1141648122373330_122145474345377092",
+      "fb2_posted_at": "2026-12-29T05:29:40.397Z",
+      "ig_media_id": "18097116191217690",
+      "ig_posted_at": "2026-12-29T05:29:51.769Z",
+      "linkedin_post_id": "urn:li:share:7543548825810984960",
+      "linkedin_posted_at": "2026-12-29T05:29:52.644Z"
     }
   },
   "stories": {
@@ -451,5 +465,5 @@
       "ig_posted_at": "2026-12-28T16:18:49.044Z"
     }
   },
-  "last_run_utc": "2026-12-28T18:11:54.276Z"
+  "last_run_utc": "2026-12-29T05:29:52.645Z"
 }
