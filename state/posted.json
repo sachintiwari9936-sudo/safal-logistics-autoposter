@@ -352,6 +352,18 @@
       "fb2_posted_at": "2026-12-29T07:48:56.078Z",
       "linkedin_post_id": "urn:li:share:7543583823348011008",
       "linkedin_posted_at": "2026-12-29T07:48:56.670Z"
+    },
+    "SEA_018": {
+      "day": 6,
+      "slot": 5,
+      "category": "SEA",
+      "file": "SEA_018_Cochin_Port_to_Port_of_Gda_sk.jpg",
+      "fb_post_id": "1252493034607735_122125164645407777",
+      "fb_posted_at": "2026-12-29T10:22:28.635Z",
+      "fb2_post_id": "1141648122373330_122145511311377092",
+      "fb2_posted_at": "2026-12-29T10:22:31.229Z",
+      "linkedin_post_id": "urn:li:share:7543622475641675776",
+      "linkedin_posted_at": "2026-12-29T10:22:32.141Z"
     }
   },
   "stories": {
@@ -486,5 +498,5 @@
       "fb2_posted_at": "2026-12-29T07:49:11.012Z"
     }
   },
-  "last_run_utc": "2026-12-29T07:49:11.013Z"
+  "last_run_utc": "2026-12-29T10:22:32.142Z"
 }
