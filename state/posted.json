@@ -376,6 +376,18 @@
       "fb2_posted_at": "2026-12-29T13:35:28.273Z",
       "linkedin_post_id": "urn:li:share:7543671033883598849",
       "linkedin_posted_at": "2026-12-29T13:35:29.477Z"
+    },
+    "AIR_013": {
+      "day": 7,
+      "slot": 2,
+      "category": "AIR",
+      "file": "AIR_013_MAA_to_AMS_Amsterdam_Schiphol.jpg",
+      "fb_post_id": "1252493034607735_122125201527407777",
+      "fb_posted_at": "2026-12-29T16:17:50.769Z",
+      "fb2_post_id": "1141648122373330_122145558105377092",
+      "fb2_posted_at": "2026-12-29T16:17:57.013Z",
+      "linkedin_post_id": "urn:li:share:7543711922341347329",
+      "linkedin_posted_at": "2026-12-29T16:17:57.885Z"
     }
   },
   "stories": {
@@ -519,5 +531,5 @@
       "fb2_posted_at": "2026-12-29T13:35:43.565Z"
     }
   },
-  "last_run_utc": "2026-12-29T13:35:43.647Z"
+  "last_run_utc": "2026-12-29T16:17:57.886Z"
 }
