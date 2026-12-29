@@ -340,6 +340,18 @@
       "ig_posted_at": "2026-12-29T05:29:51.769Z",
       "linkedin_post_id": "urn:li:share:7543548825810984960",
       "linkedin_posted_at": "2026-12-29T05:29:52.644Z"
+    },
+    "AIR_012": {
+      "day": 6,
+      "slot": 4,
+      "category": "AIR",
+      "file": "AIR_012_DEL_to_FRA_Frankfurt_Cargo.jpg",
+      "fb_post_id": "1252493034607735_122125152783407777",
+      "fb_posted_at": "2026-12-29T07:48:51.359Z",
+      "fb2_post_id": "1141648122373330_122145496785377092",
+      "fb2_posted_at": "2026-12-29T07:48:56.078Z",
+      "linkedin_post_id": "urn:li:share:7543583823348011008",
+      "linkedin_posted_at": "2026-12-29T07:48:56.670Z"
     }
   },
   "stories": {
@@ -463,7 +475,16 @@
       "fb2_posted_at": "2026-12-28T16:18:42.075Z",
       "ig_story_id": "17904076107393206",
       "ig_posted_at": "2026-12-28T16:18:49.044Z"
+    },
+    "STORY_012": {
+      "day": 6,
+      "slot": 4,
+      "file": "12_India_Germany_Reel_Story.jpg",
+      "fb_story_id": "1525351862905604",
+      "fb_posted_at": "2026-12-29T07:49:03.631Z",
+      "fb2_story_id": "4677143619240659",
+      "fb2_posted_at": "2026-12-29T07:49:11.012Z"
     }
   },
-  "last_run_utc": "2026-12-29T05:29:52.645Z"
+  "last_run_utc": "2026-12-29T07:49:11.013Z"
 }
