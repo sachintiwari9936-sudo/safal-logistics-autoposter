@@ -436,6 +436,18 @@
       "fb2_posted_at": "2026-12-30T13:31:07.164Z",
       "linkedin_post_id": "urn:li:share:7544032326935080960",
       "linkedin_posted_at": "2026-12-30T13:31:08.473Z"
+    },
+    "AIR_015": {
+      "day": 8,
+      "slot": 2,
+      "category": "AIR",
+      "file": "AIR_015_HYD_to_MXP_Milan_Malpensa.jpg",
+      "fb_post_id": "1252493034607735_122125307613407777",
+      "fb_posted_at": "2026-12-30T16:18:15.715Z",
+      "fb2_post_id": "1141648122373330_122145728943377092",
+      "fb2_posted_at": "2026-12-30T16:18:19.485Z",
+      "linkedin_post_id": "urn:li:share:7544074404247367682",
+      "linkedin_posted_at": "2026-12-30T16:18:20.329Z"
     }
   },
   "stories": {
@@ -597,5 +609,5 @@
       "fb2_posted_at": "2026-12-30T13:31:23.462Z"
     }
   },
-  "last_run_utc": "2026-12-30T13:31:23.462Z"
+  "last_run_utc": "2026-12-30T16:18:20.330Z"
 }
