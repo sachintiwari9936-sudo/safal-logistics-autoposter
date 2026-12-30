@@ -400,6 +400,18 @@
       "fb2_posted_at": "2026-12-30T04:27:57.517Z",
       "linkedin_post_id": "urn:li:share:7543895634760839168",
       "linkedin_posted_at": "2026-12-30T04:27:58.565Z"
+    },
+    "AIR_014": {
+      "day": 7,
+      "slot": 4,
+      "category": "AIR",
+      "file": "AIR_014_BLR_to_CDG_Paris_Charles_de_Gaulle.jpg",
+      "fb_post_id": "1252493034607735_122125264365407777",
+      "fb_posted_at": "2026-12-30T07:41:40.762Z",
+      "fb2_post_id": "1141648122373330_122145662883377092",
+      "fb2_posted_at": "2026-12-30T07:41:43.877Z",
+      "linkedin_post_id": "urn:li:share:7543944399379152896",
+      "linkedin_posted_at": "2026-12-30T07:41:44.896Z"
     }
   },
   "stories": {
@@ -541,7 +553,16 @@
       "fb_posted_at": "2026-12-29T13:35:37.112Z",
       "fb2_story_id": "1692995685707409",
       "fb2_posted_at": "2026-12-29T13:35:43.565Z"
+    },
+    "STORY_014": {
+      "day": 7,
+      "slot": 4,
+      "file": "14_India_France_Reel_Story.jpg",
+      "fb_story_id": "2040333863300494",
+      "fb_posted_at": "2026-12-30T07:41:52.508Z",
+      "fb2_story_id": "1715683363521718",
+      "fb2_posted_at": "2026-12-30T07:41:58.290Z"
     }
   },
-  "last_run_utc": "2026-12-30T04:27:58.566Z"
+  "last_run_utc": "2026-12-30T07:41:58.290Z"
 }
