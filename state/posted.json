@@ -388,6 +388,18 @@
       "fb2_posted_at": "2026-12-29T16:17:57.013Z",
       "linkedin_post_id": "urn:li:share:7543711922341347329",
       "linkedin_posted_at": "2026-12-29T16:17:57.885Z"
+    },
+    "SEA_020": {
+      "day": 7,
+      "slot": 3,
+      "category": "SEA",
+      "file": "SEA_020_Kolkata_Haldia_Port_to_Port_of_Basel_Rhine.jpg",
+      "fb_post_id": "1252493034607735_122125253703407777",
+      "fb_posted_at": "2026-12-30T04:27:54.170Z",
+      "fb2_post_id": "1141648122373330_122145645819377092",
+      "fb2_posted_at": "2026-12-30T04:27:57.517Z",
+      "linkedin_post_id": "urn:li:share:7543895634760839168",
+      "linkedin_posted_at": "2026-12-30T04:27:58.565Z"
     }
   },
   "stories": {
@@ -531,5 +543,5 @@
       "fb2_posted_at": "2026-12-29T13:35:43.565Z"
     }
   },
-  "last_run_utc": "2026-12-29T16:17:57.886Z"
+  "last_run_utc": "2026-12-30T04:27:58.566Z"
 }
