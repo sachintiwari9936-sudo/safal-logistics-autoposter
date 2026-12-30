@@ -424,6 +424,18 @@
       "fb2_posted_at": "2026-12-30T10:16:40.228Z",
       "linkedin_post_id": "urn:li:share:7543983390870650880",
       "linkedin_posted_at": "2026-12-30T10:16:41.191Z"
+    },
+    "SEA_022": {
+      "day": 8,
+      "slot": 1,
+      "category": "SEA",
+      "file": "SEA_022_Pipavav_Port_to_Port_of_Oslo.jpg",
+      "fb_post_id": "1252493034607735_122125292799407777",
+      "fb_posted_at": "2026-12-30T13:31:03.125Z",
+      "fb2_post_id": "1141648122373330_122145702243377092",
+      "fb2_posted_at": "2026-12-30T13:31:07.164Z",
+      "linkedin_post_id": "urn:li:share:7544032326935080960",
+      "linkedin_posted_at": "2026-12-30T13:31:08.473Z"
     }
   },
   "stories": {
@@ -574,7 +586,16 @@
       "fb_posted_at": "2026-12-30T07:41:52.508Z",
       "fb2_story_id": "1715683363521718",
       "fb2_posted_at": "2026-12-30T07:41:58.290Z"
+    },
+    "STORY_015": {
+      "day": 8,
+      "slot": 1,
+      "file": "15_India_Italy_Reel_Story.jpg",
+      "fb_story_id": "1179751681691013",
+      "fb_posted_at": "2026-12-30T13:31:15.798Z",
+      "fb2_story_id": "2659346371252659",
+      "fb2_posted_at": "2026-12-30T13:31:23.462Z"
     }
   },
-  "last_run_utc": "2026-12-30T10:16:41.370Z"
+  "last_run_utc": "2026-12-30T13:31:23.462Z"
 }
