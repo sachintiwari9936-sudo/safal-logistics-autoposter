@@ -412,6 +412,18 @@
       "fb2_posted_at": "2026-12-30T07:41:43.877Z",
       "linkedin_post_id": "urn:li:share:7543944399379152896",
       "linkedin_posted_at": "2026-12-30T07:41:44.896Z"
+    },
+    "SEA_021": {
+      "day": 7,
+      "slot": 5,
+      "category": "SEA",
+      "file": "SEA_021_Visakhapatnam_Port_to_Port_of_Gothenburg.jpg",
+      "fb_post_id": "1252493034607735_122125275075407777",
+      "fb_posted_at": "2026-12-30T10:16:35.595Z",
+      "fb2_post_id": "1141648122373330_122145678141377092",
+      "fb2_posted_at": "2026-12-30T10:16:40.228Z",
+      "linkedin_post_id": "urn:li:share:7543983390870650880",
+      "linkedin_posted_at": "2026-12-30T10:16:41.191Z"
     }
   },
   "stories": {
@@ -564,5 +576,5 @@
       "fb2_posted_at": "2026-12-30T07:41:58.290Z"
     }
   },
-  "last_run_utc": "2026-12-30T07:41:58.290Z"
+  "last_run_utc": "2026-12-30T10:16:41.370Z"
 }
