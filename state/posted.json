@@ -448,6 +448,18 @@
       "fb2_posted_at": "2026-12-30T16:18:19.485Z",
       "linkedin_post_id": "urn:li:share:7544074404247367682",
       "linkedin_posted_at": "2026-12-30T16:18:20.329Z"
+    },
+    "SEA_023": {
+      "day": 8,
+      "slot": 3,
+      "category": "SEA",
+      "file": "SEA_023_Hazira_Port_to_Port_of_Aarhus.jpg",
+      "fb_post_id": "1252493034607735_122125361619407777",
+      "fb_posted_at": "2026-12-31T04:28:01.981Z",
+      "fb2_post_id": "1141648122373330_122145819231377092",
+      "fb2_posted_at": "2026-12-31T04:28:05.907Z",
+      "linkedin_post_id": "urn:li:share:7544258058047266816",
+      "linkedin_posted_at": "2026-12-31T04:28:06.825Z"
     }
   },
   "stories": {
@@ -609,5 +621,5 @@
       "fb2_posted_at": "2026-12-30T13:31:23.462Z"
     }
   },
-  "last_run_utc": "2026-12-30T16:18:20.330Z"
+  "last_run_utc": "2026-12-31T04:28:06.825Z"
 }
