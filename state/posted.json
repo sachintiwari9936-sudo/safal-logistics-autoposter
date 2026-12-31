@@ -472,6 +472,18 @@
       "fb2_posted_at": "2026-12-31T07:44:35.075Z",
       "linkedin_post_id": "urn:li:share:7544307504701308928",
       "linkedin_posted_at": "2026-12-31T07:44:35.978Z"
+    },
+    "SEA_024": {
+      "day": 8,
+      "slot": 5,
+      "category": "SEA",
+      "file": "SEA_024_New_Mangalore_Port_to_Port_of_Sines.jpg",
+      "fb_post_id": "1252493034607735_122125387491407777",
+      "fb_posted_at": "2026-12-31T10:17:37.186Z",
+      "fb2_post_id": "1141648122373330_122145863673377092",
+      "fb2_posted_at": "2026-12-31T10:17:40.045Z",
+      "linkedin_post_id": "urn:li:share:7544346030541053952",
+      "linkedin_posted_at": "2026-12-31T10:17:41.263Z"
     }
   },
   "stories": {
@@ -642,5 +654,5 @@
       "fb2_posted_at": "2026-12-31T07:44:50.116Z"
     }
   },
-  "last_run_utc": "2026-12-31T07:44:50.117Z"
+  "last_run_utc": "2026-12-31T10:17:41.264Z"
 }
