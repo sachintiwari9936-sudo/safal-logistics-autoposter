@@ -556,6 +556,18 @@
       "fb2_posted_at": "2027-01-01T13:30:52.298Z",
       "linkedin_post_id": "urn:li:share:7544757039101739009",
       "linkedin_posted_at": "2027-01-01T13:30:53.149Z"
+    },
+    "AIR_019": {
+      "day": 10,
+      "slot": 2,
+      "category": "AIR",
+      "file": "AIR_019_PNQ_to_IST_Istanbul_Airport.jpg",
+      "fb_post_id": "1252493034607735_122125540155407777",
+      "fb_posted_at": "2027-01-01T16:14:58.841Z",
+      "fb2_post_id": "1141648122373330_122146095717377092",
+      "fb2_posted_at": "2027-01-01T16:15:01.930Z",
+      "linkedin_post_id": "urn:li:share:7544798351460945920",
+      "linkedin_posted_at": "2027-01-01T16:15:02.819Z"
     }
   },
   "stories": {
@@ -753,5 +765,5 @@
       "fb2_posted_at": "2027-01-01T13:31:08.444Z"
     }
   },
-  "last_run_utc": "2027-01-01T13:31:08.444Z"
+  "last_run_utc": "2027-01-01T16:15:02.820Z"
 }
