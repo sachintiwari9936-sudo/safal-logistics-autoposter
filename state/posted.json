@@ -520,6 +520,18 @@
       "fb2_posted_at": "2027-01-01T04:29:44.454Z",
       "linkedin_post_id": "urn:li:share:7544620860721065984",
       "linkedin_posted_at": "2027-01-01T04:29:45.658Z"
+    },
+    "AIR_018": {
+      "day": 9,
+      "slot": 4,
+      "category": "AIR",
+      "file": "AIR_018_COK_to_WAW_Warsaw_Chopin.jpg",
+      "fb_post_id": "1252493034607735_122125497789407777",
+      "fb_posted_at": "2027-01-01T07:43:56.872Z",
+      "fb2_post_id": "1141648122373330_122146034055377092",
+      "fb2_posted_at": "2027-01-01T07:44:00.145Z",
+      "linkedin_post_id": "urn:li:share:7544669747112607744",
+      "linkedin_posted_at": "2027-01-01T07:44:01.149Z"
     }
   },
   "stories": {
@@ -697,7 +709,16 @@
       "fb_posted_at": "2026-12-31T13:32:06.154Z",
       "fb2_story_id": "1728072072246334",
       "fb2_posted_at": "2026-12-31T13:32:15.640Z"
+    },
+    "STORY_018": {
+      "day": 9,
+      "slot": 4,
+      "file": "18_India_Poland_Reel_Story.jpg",
+      "fb_story_id": "1489910659960446",
+      "fb_posted_at": "2027-01-01T07:44:08.563Z",
+      "fb2_story_id": "2484983138700194",
+      "fb2_posted_at": "2027-01-01T07:44:15.451Z"
     }
   },
-  "last_run_utc": "2027-01-01T04:29:45.659Z"
+  "last_run_utc": "2027-01-01T07:44:15.452Z"
 }
