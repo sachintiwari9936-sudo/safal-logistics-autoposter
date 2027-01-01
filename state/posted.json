@@ -532,6 +532,18 @@
       "fb2_posted_at": "2027-01-01T07:44:00.145Z",
       "linkedin_post_id": "urn:li:share:7544669747112607744",
       "linkedin_posted_at": "2027-01-01T07:44:01.149Z"
+    },
+    "SEA_027": {
+      "day": 9,
+      "slot": 5,
+      "category": "SEA",
+      "file": "SEA_027_JNPT_Nhava_Sheva_to_Port_of_Los_Angeles.jpg",
+      "fb_post_id": "1252493034607735_122125512153407777",
+      "fb_posted_at": "2027-01-01T10:20:11.467Z",
+      "fb2_post_id": "1141648122373330_122146051113377092",
+      "fb2_posted_at": "2027-01-01T10:20:15.276Z",
+      "linkedin_post_id": "urn:li:share:7544709068536446976",
+      "linkedin_posted_at": "2027-01-01T10:20:16.110Z"
     }
   },
   "stories": {
@@ -720,5 +732,5 @@
       "fb2_posted_at": "2027-01-01T07:44:15.451Z"
     }
   },
-  "last_run_utc": "2027-01-01T07:44:15.452Z"
+  "last_run_utc": "2027-01-01T10:20:16.110Z"
 }
