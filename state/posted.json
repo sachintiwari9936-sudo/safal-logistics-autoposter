@@ -508,6 +508,18 @@
       "fb2_posted_at": "2026-12-31T16:16:54.460Z",
       "linkedin_post_id": "urn:li:share:7544436435169386496",
       "linkedin_posted_at": "2026-12-31T16:16:55.390Z"
+    },
+    "SEA_026": {
+      "day": 9,
+      "slot": 3,
+      "category": "SEA",
+      "file": "SEA_026_Krishnapatnam_Port_to_Dublin_Port.jpg",
+      "fb_post_id": "1252493034607735_122125484013407777",
+      "fb_posted_at": "2027-01-01T04:29:40.176Z",
+      "fb2_post_id": "1141648122373330_122146010211377092",
+      "fb2_posted_at": "2027-01-01T04:29:44.454Z",
+      "linkedin_post_id": "urn:li:share:7544620860721065984",
+      "linkedin_posted_at": "2027-01-01T04:29:45.658Z"
     }
   },
   "stories": {
@@ -687,5 +699,5 @@
       "fb2_posted_at": "2026-12-31T13:32:15.640Z"
     }
   },
-  "last_run_utc": "2026-12-31T16:16:55.390Z"
+  "last_run_utc": "2027-01-01T04:29:45.659Z"
 }
