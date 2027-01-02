@@ -592,6 +592,18 @@
       "fb2_posted_at": "2027-01-02T07:30:12.390Z",
       "linkedin_post_id": "urn:li:share:7545028662325313536",
       "linkedin_posted_at": "2027-01-02T07:30:13.206Z"
+    },
+    "SEA_030": {
+      "day": 10,
+      "slot": 5,
+      "category": "SEA",
+      "file": "SEA_030_Kandla_Port_Deendayal_to_Port_of_Singapore.jpg",
+      "fb_post_id": "1252493034607735_122125614111407777",
+      "fb_posted_at": "2027-01-02T10:06:48.371Z",
+      "fb2_post_id": "1141648122373330_122146244235377092",
+      "fb2_posted_at": "2027-01-02T10:06:51.966Z",
+      "linkedin_post_id": "urn:li:share:7545068087558193152",
+      "linkedin_posted_at": "2027-01-02T10:06:52.868Z"
     }
   },
   "stories": {
@@ -798,5 +810,5 @@
       "fb2_posted_at": "2027-01-02T07:30:26.455Z"
     }
   },
-  "last_run_utc": "2027-01-02T07:30:26.455Z"
+  "last_run_utc": "2027-01-02T10:06:52.869Z"
 }
