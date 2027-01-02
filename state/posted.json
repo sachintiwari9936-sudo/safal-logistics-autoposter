@@ -604,6 +604,18 @@
       "fb2_posted_at": "2027-01-02T10:06:51.966Z",
       "linkedin_post_id": "urn:li:share:7545068087558193152",
       "linkedin_posted_at": "2027-01-02T10:06:52.868Z"
+    },
+    "SEA_031": {
+      "day": 11,
+      "slot": 1,
+      "category": "SEA",
+      "file": "SEA_031_Cochin_Port_to_Port_of_Shanghai.jpg",
+      "fb_post_id": "1252493034607735_122125632915407777",
+      "fb_posted_at": "2027-01-02T13:22:08.006Z",
+      "fb2_post_id": "1141648122373330_122146271523377092",
+      "fb2_posted_at": "2027-01-02T13:22:12.522Z",
+      "linkedin_post_id": "urn:li:share:7545117247896424448",
+      "linkedin_posted_at": "2027-01-02T13:22:13.791Z"
     }
   },
   "stories": {
@@ -808,7 +820,16 @@
       "fb_posted_at": "2027-01-02T07:30:20.381Z",
       "fb2_story_id": "3685872694899042",
       "fb2_posted_at": "2027-01-02T07:30:26.455Z"
+    },
+    "STORY_021": {
+      "day": 11,
+      "slot": 1,
+      "file": "21_India_Sweden_Reel_Story.jpg",
+      "fb_story_id": "1180466981007879",
+      "fb_posted_at": "2027-01-02T13:22:21.278Z",
+      "fb2_story_id": "4267875016676276",
+      "fb2_posted_at": "2027-01-02T13:22:30.331Z"
     }
   },
-  "last_run_utc": "2027-01-02T10:06:52.869Z"
+  "last_run_utc": "2027-01-02T13:22:30.332Z"
 }
