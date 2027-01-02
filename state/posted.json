@@ -580,6 +580,18 @@
       "fb2_posted_at": "2027-01-02T04:20:16.824Z",
       "linkedin_post_id": "urn:li:share:7544980865932550144",
       "linkedin_posted_at": "2027-01-02T04:20:17.767Z"
+    },
+    "AIR_020": {
+      "day": 10,
+      "slot": 4,
+      "category": "AIR",
+      "file": "AIR_020_JAI_to_ZRH_Zurich_Airport.jpg",
+      "fb_post_id": "1252493034607735_122125602657407777",
+      "fb_posted_at": "2027-01-02T07:30:09.175Z",
+      "fb2_post_id": "1141648122373330_122146227423377092",
+      "fb2_posted_at": "2027-01-02T07:30:12.390Z",
+      "linkedin_post_id": "urn:li:share:7545028662325313536",
+      "linkedin_posted_at": "2027-01-02T07:30:13.206Z"
     }
   },
   "stories": {
@@ -775,7 +787,16 @@
       "fb_posted_at": "2027-01-01T13:31:00.743Z",
       "fb2_story_id": "2278424503055426",
       "fb2_posted_at": "2027-01-01T13:31:08.444Z"
+    },
+    "STORY_020": {
+      "day": 10,
+      "slot": 4,
+      "file": "20_India_Switzerland_Reel_Story.jpg",
+      "fb_story_id": "1634687862031879",
+      "fb_posted_at": "2027-01-02T07:30:20.381Z",
+      "fb2_story_id": "3685872694899042",
+      "fb2_posted_at": "2027-01-02T07:30:26.455Z"
     }
   },
-  "last_run_utc": "2027-01-02T04:20:17.768Z"
+  "last_run_utc": "2027-01-02T07:30:26.455Z"
 }
