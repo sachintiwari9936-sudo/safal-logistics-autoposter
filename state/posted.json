@@ -616,6 +616,18 @@
       "fb2_posted_at": "2027-01-02T13:22:12.522Z",
       "linkedin_post_id": "urn:li:share:7545117247896424448",
       "linkedin_posted_at": "2027-01-02T13:22:13.791Z"
+    },
+    "AIR_021": {
+      "day": 11,
+      "slot": 2,
+      "category": "AIR",
+      "file": "AIR_021_BOM_to_ARN_Stockholm_Arlanda.jpg",
+      "fb_post_id": "1252493034607735_122125646163407777",
+      "fb_posted_at": "2027-01-02T15:58:52.527Z",
+      "fb2_post_id": "1141648122373330_122146291737377092",
+      "fb2_posted_at": "2027-01-02T15:58:55.858Z",
+      "linkedin_post_id": "urn:li:share:7545156689185128448",
+      "linkedin_posted_at": "2027-01-02T15:58:57.384Z"
     }
   },
   "stories": {
@@ -831,5 +843,5 @@
       "fb2_posted_at": "2027-01-02T13:22:30.331Z"
     }
   },
-  "last_run_utc": "2027-01-02T13:22:30.332Z"
+  "last_run_utc": "2027-01-02T15:58:57.385Z"
 }
