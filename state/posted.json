@@ -568,6 +568,18 @@
       "fb2_posted_at": "2027-01-01T16:15:01.930Z",
       "linkedin_post_id": "urn:li:share:7544798351460945920",
       "linkedin_posted_at": "2027-01-01T16:15:02.819Z"
+    },
+    "SEA_029": {
+      "day": 10,
+      "slot": 3,
+      "category": "SEA",
+      "file": "SEA_029_Chennai_Port_to_Port_of_Manzanillo.jpg",
+      "fb_post_id": "1252493034607735_122125590471407777",
+      "fb_posted_at": "2027-01-02T04:20:13.918Z",
+      "fb2_post_id": "1141648122373330_122146196475377092",
+      "fb2_posted_at": "2027-01-02T04:20:16.824Z",
+      "linkedin_post_id": "urn:li:share:7544980865932550144",
+      "linkedin_posted_at": "2027-01-02T04:20:17.767Z"
     }
   },
   "stories": {
@@ -765,5 +777,5 @@
       "fb2_posted_at": "2027-01-01T13:31:08.444Z"
     }
   },
-  "last_run_utc": "2027-01-01T16:15:02.820Z"
+  "last_run_utc": "2027-01-02T04:20:17.768Z"
 }
